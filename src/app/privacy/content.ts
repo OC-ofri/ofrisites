@@ -1,0 +1,225 @@
+export interface PolicySection {
+  /** Optional anchor id, e.g. "data-deletion" */
+  id?: string;
+  heading: string;
+  paras: string[];
+  list?: string[];
+  after?: string[];
+}
+
+export interface PolicyContent {
+  badge: string;
+  title: string;
+  updated: string;
+  intro: string;
+  sections: PolicySection[];
+}
+
+export const CONTACT_EMAIL = 'ofriko.business@gmail.com';
+
+export const policyContent: Record<'en' | 'he', PolicyContent> = {
+  en: {
+    badge: 'Legal',
+    title: 'Privacy Policy',
+    updated: 'Last updated: December 4, 2026',
+    intro:
+      'OKAI builds business websites and WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
+    sections: [
+      {
+        heading: 'Who we are',
+        paras: [
+          "OKAI is a software agency based in Kiryat Malachi, Israel. We build business websites and WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
+          `You can contact us about anything in this policy at ${CONTACT_EMAIL}.`,
+        ],
+      },
+      {
+        heading: 'What this policy covers',
+        paras: [
+          'It covers the WhatsApp booking assistants we build and operate for our client businesses, and this website.',
+        ],
+      },
+      {
+        heading: 'What data we process',
+        paras: ['When you talk to an OKAI booking assistant on WhatsApp, we process:'],
+        list: [
+          'Your phone number — the WhatsApp number you message from.',
+          'The name you share in the chat, so the business knows who the appointment is for.',
+          'Your messages — the content of the conversation between you and the assistant.',
+          'Your appointment details — the service, date, time and status of your bookings.',
+          "WhatsApp profile details, such as your profile name, can arrive with a message's technical data. We do not store them.",
+        ],
+        after: [
+          "From each client business we also process business account details: the business's WhatsApp Business account information, phone numbers and the settings needed to connect and run its assistant.",
+        ],
+      },
+      {
+        heading: 'Why we process it',
+        paras: [
+          'We use this data for one purpose: running the booking service — reading your messages so the assistant can reply, booking, changing or cancelling appointments, telling the business about its bookings, recognizing you when you return, and protecting the service from abuse.',
+          'We never sell personal data, and we never use it for advertising.',
+        ],
+      },
+      {
+        heading: 'We work on behalf of the business you message',
+        paras: [
+          'The assistant acts for the business you are messaging. That business chose to offer bookings over WhatsApp; OKAI is its technology provider and processes the data on its behalf and under its instructions. The business can see the bookings made through its assistant and the details you shared for them.',
+        ],
+      },
+      {
+        heading: 'Who receives the data',
+        paras: [
+          'To run the service we use a small number of service providers, and each receives only what it needs:',
+        ],
+        list: [
+          'Meta Platforms (WhatsApp Business Platform) — carries the messages between you and the assistant, as WhatsApp always does.',
+          "Vercel — hosts the assistant's software.",
+          'Supabase — hosts the database where conversations and appointment records are stored.',
+          "Anthropic — provides the AI model (Claude) that reads the conversation and drafts the assistant's replies.",
+        ],
+        after: [
+          'Beyond these providers and the business you are messaging, we do not share personal data with anyone.',
+        ],
+      },
+      {
+        heading: 'How long we keep data',
+        paras: [
+          'We keep conversation and appointment data while the business you booked with uses our service, so its bookings and customer history stay available to it.',
+          'When a business stops using the service, or when we receive a valid deletion request, we delete the related personal data.',
+        ],
+      },
+      {
+        heading: 'Access to your data',
+        paras: [
+          `You can ask us for a copy of the data we hold about you, or ask us to correct it. Email ${CONTACT_EMAIL} and include the WhatsApp phone number you used and the name of the business you messaged, so we can find your data.`,
+        ],
+      },
+      {
+        id: 'data-deletion',
+        heading: 'Data deletion',
+        paras: ['You can ask us to delete your data at any time:'],
+        list: [
+          `Email ${CONTACT_EMAIL} with the WhatsApp phone number you used and the name of the business you messaged.`,
+          'We will confirm your request and delete your conversation history, booking records and contact details from our systems within 30 days.',
+          'If you have an upcoming appointment, we will check with you before cancelling it.',
+        ],
+        after: [
+          'You can also send your request to the business you booked with, and we will carry out the deletion for it.',
+        ],
+      },
+      {
+        heading: 'This website',
+        paras: [
+          'If you use the contact form on this site, we receive the name, contact details and message you typed. Resend, an email delivery service, delivers it to our inbox, and we use it only to reply to you. This site does not run analytics or advertising trackers.',
+        ],
+      },
+      {
+        heading: 'Changes to this policy',
+        paras: [
+          `If our practices change, we will update this page and its date. Anything unclear? Write to us: ${CONTACT_EMAIL}.`,
+        ],
+      },
+    ],
+  },
+  he: {
+    badge: 'משפטי',
+    title: 'מדיניות פרטיות',
+    updated: 'עדכון אחרון: 4 בדצמבר 2026',
+    intro:
+      'OKAI בונה אתרים עסקיים ועוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
+    sections: [
+      {
+        heading: 'מי אנחנו',
+        paras: [
+          'OKAI היא סוכנות תוכנה מקרית מלאכי, ישראל. אנחנו בונים אתרים עסקיים ועוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
+          `לכל שאלה על המדיניות הזו אפשר לפנות אלינו: ${CONTACT_EMAIL}.`,
+        ],
+      },
+      {
+        heading: 'מה המדיניות הזו מכסה',
+        paras: [
+          'היא מכסה את עוזרי הוואטסאפ שאנחנו בונים ומפעילים עבור העסקים הלקוחות שלנו, וגם את האתר הזה.',
+        ],
+      },
+      {
+        heading: 'איזה מידע אנחנו מעבדים',
+        paras: ['כשמדברים עם עוזר וואטסאפ של OKAI, אנחנו מעבדים:'],
+        list: [
+          'מספר הטלפון שלכם — המספר שממנו שלחתם הודעה בוואטסאפ.',
+          'השם שמסרתם בשיחה, כדי שהעסק יידע למי התור.',
+          'ההודעות שלכם — תוכן השיחה ביניכם לבין העוזר.',
+          'פרטי התור — השירות, התאריך, השעה והסטטוס של ההזמנות שלכם.',
+          'פרטי פרופיל וואטסאפ, כמו שם הפרופיל, יכולים להגיע עם המידע הטכני של הודעה. אנחנו לא שומרים אותם.',
+        ],
+        after: [
+          'מכל עסק לקוח אנחנו מעבדים גם פרטי חשבון עסקי: פרטי חשבון הוואטסאפ העסקי שלו, מספרי טלפון וההגדרות שנדרשות כדי לחבר ולהפעיל את העוזר שלו.',
+        ],
+      },
+      {
+        heading: 'למה אנחנו מעבדים אותו',
+        paras: [
+          'אנחנו משתמשים במידע הזה למטרה אחת: הפעלת שירות התורים — קריאת ההודעות כדי שהעוזר יוכל לענות, קביעה, שינוי או ביטול של תורים, עדכון העסק על ההזמנות שלו, זיהוי לקוחות חוזרים, והגנה על השירות מפני שימוש לרעה.',
+          'אנחנו אף פעם לא מוכרים מידע אישי, ולא משתמשים בו לפרסום.',
+        ],
+      },
+      {
+        heading: 'אנחנו פועלים בשם העסק שאתם מדברים איתו',
+        paras: [
+          'העוזר פועל עבור העסק שאליו שלחתם הודעה. העסק הוא שבחר להציע קביעת תורים בוואטסאפ; OKAI היא ספקית הטכנולוגיה שלו, ומעבדת את המידע בשמו ולפי הנחיותיו. העסק יכול לראות את התורים שנקבעו דרך העוזר שלו ואת הפרטים שמסרתם עבורם.',
+        ],
+      },
+      {
+        heading: 'מי מקבל את המידע',
+        paras: [
+          'כדי להפעיל את השירות אנחנו נעזרים במספר קטן של ספקי שירות, וכל אחד מקבל רק את מה שהוא צריך:',
+        ],
+        list: [
+          'Meta Platforms (פלטפורמת WhatsApp Business) — מעבירה את ההודעות ביניכם לבין העוזר, כמו בכל שימוש בוואטסאפ.',
+          'Vercel — מארחת את התוכנה של העוזר.',
+          'Supabase — מארחת את מסד הנתונים שבו נשמרות השיחות ורשומות התורים.',
+          'Anthropic — מספקת את מודל ה-AI‏ (Claude) שקורא את השיחה ומנסח את תשובות העוזר.',
+        ],
+        after: [
+          'מעבר לספקים האלה ולעסק שאתם מדברים איתו, אנחנו לא משתפים מידע אישי עם אף גורם אחר.',
+        ],
+      },
+      {
+        heading: 'כמה זמן אנחנו שומרים את המידע',
+        paras: [
+          'אנחנו שומרים את נתוני השיחות והתורים כל עוד העסק שקבעתם אצלו משתמש בשירות שלנו, כדי שההזמנות והיסטוריית הלקוחות שלו יישארו זמינות לו.',
+          'כשעסק מפסיק להשתמש בשירות, או כשמתקבלת בקשת מחיקה תקינה, אנחנו מוחקים את המידע האישי הקשור.',
+        ],
+      },
+      {
+        heading: 'גישה למידע שלכם',
+        paras: [
+          `אפשר לבקש מאיתנו עותק של המידע שאנחנו מחזיקים עליכם, או לבקש לתקן אותו. שלחו מייל ל-${CONTACT_EMAIL} וציינו את מספר הוואטסאפ שממנו פניתם ואת שם העסק שאליו שלחתם הודעות, כדי שנוכל לאתר את המידע.`,
+        ],
+      },
+      {
+        id: 'data-deletion',
+        heading: 'מחיקת מידע',
+        paras: ['אפשר לבקש מאיתנו למחוק את המידע שלכם בכל רגע:'],
+        list: [
+          `שלחו מייל ל-${CONTACT_EMAIL} עם מספר הוואטסאפ שממנו פניתם ושם העסק שאליו שלחתם הודעות.`,
+          'נאשר את קבלת הבקשה ונמחק את היסטוריית השיחה, רשומות התורים ופרטי הקשר שלכם מהמערכות שלנו בתוך 30 יום.',
+          'אם יש לכם תור קרוב, נבדוק אתכם לפני שנבטל אותו.',
+        ],
+        after: [
+          'אפשר גם להפנות את הבקשה לעסק שקבעתם אצלו, ואנחנו נבצע את המחיקה עבורו.',
+        ],
+      },
+      {
+        heading: 'האתר הזה',
+        paras: [
+          'אם מילאתם את טופס יצירת הקשר באתר, אנחנו מקבלים את השם, פרטי הקשר וההודעה שכתבתם. Resend, שירות שליחת מיילים, מעביר אותם לתיבת הדואר שלנו, ואנחנו משתמשים בהם רק כדי לחזור אליכם. האתר לא מפעיל כלי אנליטיקה או מעקב פרסומי.',
+        ],
+      },
+      {
+        heading: 'שינויים במדיניות',
+        paras: [
+          `אם הנהלים שלנו ישתנו, נעדכן את העמוד הזה ואת תאריך העדכון שלו. משהו לא ברור? כתבו לנו: ${CONTACT_EMAIL}.`,
+        ],
+      },
+    ],
+  },
+};
