@@ -28,7 +28,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'Who we are',
         paras: [
-          "OKAI is a software agency based in Kiryat Malachi, Israel. We build business websites and WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
+          "The party responsible for the data described in this policy is Ofri Koren, sole proprietor (עוסק פטור), registered business name OFRISITES, operating under the brand OKAI, based in Kiryat Malachi, Israel. We build business websites and WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
           `You can contact us about anything in this policy at ${CONTACT_EMAIL}.`,
         ],
       },
@@ -81,6 +81,16 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         ],
       },
       {
+        heading: 'Requests from public authorities',
+        paras: ['If a public authority asks us for personal data:'],
+        list: [
+          'We review every such request to check that it is lawful before we respond.',
+          'We challenge or refuse a request we consider unlawful.',
+          'We disclose only the minimum information necessary to comply.',
+          'We keep a record of every such request: the request itself, our response, the legal reasoning, and who was involved.',
+        ],
+      },
+      {
         heading: 'How long we keep data',
         paras: [
           'We keep conversation and appointment data while the business you booked with uses our service, so its bookings and customer history stay available to it.',
@@ -130,7 +140,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'מי אנחנו',
         paras: [
-          'OKAI היא סוכנות תוכנה מקרית מלאכי, ישראל. אנחנו בונים אתרים עסקיים ועוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
+          'האחראי למידע המתואר במדיניות הזו הוא עופרי קורן (Ofri Koren), עוסק פטור, ששם העסק הרשום שלו הוא OFRISITES והוא פועל תחת המותג OKAI, מקרית מלאכי, ישראל. אנחנו בונים אתרים עסקיים ועוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
           `לכל שאלה על המדיניות הזו אפשר לפנות אלינו: ${CONTACT_EMAIL}.`,
         ],
       },
@@ -180,6 +190,16 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         ],
         after: [
           'מעבר לספקים האלה ולעסק שאתם מדברים איתו, אנחנו לא משתפים מידע אישי עם אף גורם אחר.',
+        ],
+      },
+      {
+        heading: 'פניות מרשויות ציבוריות',
+        paras: ['אם רשות ציבורית מבקשת מאיתנו מידע אישי:'],
+        list: [
+          'אנחנו בודקים כל בקשה כזו לפני שאנחנו עונים, כדי לוודא שהיא חוקית.',
+          'על בקשה שנראית לנו לא חוקית אנחנו מערערים, או מסרבים לה.',
+          'אנחנו מוסרים רק את המינימום הנדרש כדי לעמוד בבקשה.',
+          'אנחנו מתעדים כל בקשה כזו: את הבקשה עצמה, את התשובה שלנו, את הנימוק המשפטי, ואת מי שהיה מעורב בטיפול.',
         ],
       },
       {
