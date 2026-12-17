@@ -82,7 +82,6 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <div className={`${s.wrap} ${s.demo}`}>
             <div className={`${s.demoText} ${s.titleBlock}`}>
               <h2 className={s.title}>{t.demoTitle}</h2>
-              <span className={s.underline} aria-hidden="true" />
               <p className={s.demoSub}>{t.demoSub}</p>
             </div>
             <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
