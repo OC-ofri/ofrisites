@@ -24,7 +24,7 @@ const content = {
       },
       {
         q: 'How much does it cost?',
-        a: 'Pricing starts from $1,200 for a landing page, $2,500 for automations, and $3,500 for an AI-powered bot. Fixed scope — no hourly billing, no hidden fees. See our Services section for the full breakdown.',
+        a: 'Every project gets a fixed price, agreed before any work starts. Fixed scope — no hourly billing, no hidden fees. Message us on WhatsApp for a quote.',
       },
       {
         q: 'Do you offer payment plans?',
@@ -59,7 +59,7 @@ const content = {
       },
       {
         q: 'כמה זה עולה?',
-        a: 'המחירים מתחילים מ-$1,200 לדף נחיתה, $2,500 לאוטומציות, ו-$3,500 לבוט AI. היקף קבוע מראש — ללא חיוב לפי שעה, ללא עמלות נסתרות. פרטים מלאים בדף השירותים.',
+        a: 'לכל פרויקט נקבע מחיר קבוע לפני שמתחילים לעבוד. היקף קבוע מראש — ללא חיוב לפי שעה, ללא עמלות נסתרות. להצעת מחיר, שלח לנו הודעה בוואטסאפ.',
       },
       {
         q: 'האם ניתן לשלם בתשלומים?',
