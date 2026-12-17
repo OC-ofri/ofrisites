@@ -1,0 +1,61 @@
+/*
+ * Base styles of the OKAI bot page (the Hebrew page and its English version).
+ * The privacy page keeps the old site's globals.css and does not load this file.
+ * Colors are the logo's: near-black ground, navy glow, gold, royal blue.
+ */
+:root {
+  --bot-ground: #0b0c11;
+  --bot-ground-raised: #0f1119;
+  --bot-navy: #1f2c66;
+  --bot-blue: #3554bd;
+  --bot-gold-light: #fdeea5;
+  --bot-gold: #f0d27e;
+  --bot-gold-deep: #d8ad48;
+  --bot-ink: #14151a;
+  --bot-white: #ffffff;
+  --bot-soft: #c9cede;
+  --bot-line: rgba(201, 206, 222, 0.2);
+  --bot-gold-ramp: linear-gradient(180deg, var(--bot-gold-light) 0%, var(--bot-gold) 45%, var(--bot-gold-deep) 100%);
+  --bot-font: var(--font-bot), Arial, sans-serif;
+  --bot-logo-font: Arial, 'Liberation Sans', Helvetica, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bot-ground);
+  color: var(--bot-white);
+  font-family: var(--bot-font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: var(--bot-gold);
+}
+
+a:hover {
+  color: var(--bot-gold-light);
+}
+
+:focus-visible {
+  outline: 3px solid var(--bot-gold-light);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

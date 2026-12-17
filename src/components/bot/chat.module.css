@@ -1,0 +1,191 @@
+/* The phone and the chat inside it. */
+
+.phoneWrap {
+  flex: 0 1 348px;
+  min-width: 0;
+  position: relative;
+}
+
+.phone {
+  padding: 12px;
+  border-radius: 46px;
+  border: 1px solid rgba(240, 210, 126, 0.5);
+  background: #06070b;
+  box-shadow: 0 36px 96px rgba(31, 44, 102, 0.42);
+}
+
+.screen {
+  border-radius: 34px;
+  background: #121520;
+  padding: 18px 14px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.chatHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 4px 14px;
+  border-bottom: 1px solid rgba(201, 206, 222, 0.14);
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--bot-navy), #151518);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--bot-logo-font);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--bot-gold);
+}
+
+.chatName {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/*
+ * A fixed window on the chat: new messages push the old ones up. The bottom
+ * edge fades out, so a message cut by the window does not end in a hard line;
+ * the padding keeps the newest message above the fade.
+ */
+.list {
+  height: 432px;
+  padding-bottom: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 28px), transparent 100%);
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.bubble {
+  flex: none;
+  margin: 0;
+  max-width: 84%;
+  padding: 10px 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--bot-white);
+  white-space: pre-line;
+}
+
+/* The chat is always right-to-left: the bot on the right, the customer on the left. */
+.bot {
+  align-self: flex-start;
+  border-radius: 16px 4px 16px 16px;
+  background: #1c2233;
+}
+
+.customer {
+  align-self: flex-end;
+  border-radius: 4px 16px 16px 16px;
+  background: #2f4aa8;
+}
+
+.arrive {
+  animation: arrive 260ms ease-out both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 16px;
+}
+
+.typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bot-soft);
+  animation: dot 1s ease-in-out infinite;
+}
+
+.typing span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.typing span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.playButton {
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: var(--bot-gold-ramp);
+  color: var(--bot-ink);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 180ms ease;
+}
+
+.playButton:hover {
+  transform: translateX(-50%) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrive,
+  .typing span {
+    animation: none;
+  }
+
+  .playButton {
+    transition: none;
+  }
+
+  .playButton:hover {
+    transform: translateX(-50%);
+  }
+}

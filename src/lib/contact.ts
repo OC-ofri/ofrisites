@@ -3,7 +3,7 @@
  *
  * Every public page reads the email and the WhatsApp link from here, so a
  * change of number is a one-line change. The privacy page keeps its own
- * constant in `src/app/privacy/content.ts` and is not touched by this file.
+ * constant in `src/app/(legacy)/privacy/content.ts` and is not touched by this file.
  */
 
 /** Public business email. */

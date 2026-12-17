@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans, Space_Mono, Heebo, Frank_Ruhl_Libre } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
