@@ -1,8 +1,11 @@
 import { botPage, chatScript, type BotLang } from '@/content/botPage';
-import { CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/contact';
+import { WHATSAPP_URL } from '@/lib/contact';
+import { POLICY_PATH } from '@/lib/site';
 import ChatDemo from './ChatDemo';
 import ChatIcon from './ChatIcon';
 import RevealList from './RevealList';
+import SiteFooter from './SiteFooter';
+import SiteHeader from './SiteHeader';
 import StickyCta from './StickyCta';
 import s from './bot.module.css';
 
@@ -44,18 +47,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
   return (
     <div className={s.page}>
       <div className={s.top}>
-        <header className={`${s.wrap} ${s.header}`}>
-          <div className={s.brand}>
-            <div className={s.logo}>
-              <span className={`${s.logoWord} ${s.goldText}`} dir="ltr">OKAI</span>
-              <span className={s.logoLine} aria-hidden="true" />
-            </div>
-            <span className={s.slogan}>{t.slogan}</span>
-          </div>
-          <a className={s.langLink} href={t.otherLang.href} lang={t.otherLang.lang} hrefLang={t.otherLang.lang}>
-            {t.otherLang.label}
-          </a>
-        </header>
+        <SiteHeader slogan={t.slogan} otherLang={t.otherLang} />
 
         <section className={s.hero}>
           <div className={s.heroInner}>
@@ -117,13 +109,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
           <BotButton label={t.cta} />
         </section>
-        <footer className={`${s.wrap} ${s.footer}`} data-hides-bar>
-          <span className={s.footerWord} dir="ltr">OKAI</span>
-          <div className={s.footerLinks}>
-            <a className={`${s.footerLink} ${s.footerLinkPlain}`} href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>
-            <a className={s.footerLink} href="/privacy">{t.privacy}</a>
-          </div>
-        </footer>
+        <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
       </div>
 
       <StickyCta label={t.cta} />

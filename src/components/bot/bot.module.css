@@ -113,11 +113,13 @@
   gap: 20px;
 }
 
+/* On the privacy page the logo is a link to the home page. */
 .logo {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 7px;
+  text-decoration: none;
 }
 
 .logoWord {
@@ -199,7 +201,7 @@
 
 .benefits {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   column-gap: 72px;
   margin: 0;
   padding: 0;
@@ -207,11 +209,41 @@
 }
 
 .benefit {
+  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 20px;
   padding-block: 30px;
-  border-top: 1px solid var(--bot-line);
+}
+
+/*
+ * The line above a row of the list. It is drawn by the row's first line
+ * only, across every column and the gaps between them, so it runs in one
+ * piece from edge to edge.
+ */
+.benefit::before,
+.step::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--bot-line);
+}
+
+@media (min-width: 1000px) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .benefit:nth-child(odd)::before {
+    width: calc(200% + 72px);
+  }
+
+  .benefit:nth-child(even)::before {
+    content: none;
+  }
 }
 
 /* A checkmark in the logo's royal blue, level with the first line of text. */
@@ -311,19 +343,48 @@
 
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* The line above the steps is one piece too (see `.benefit::before`). */
 .step {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
   padding-top: 26px;
-  border-top: 1px solid var(--bot-line);
+}
+
+@media (min-width: 656px) and (max-width: 983.98px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step:nth-child(odd)::before {
+    width: calc(200% + 48px);
+  }
+
+  .step:nth-child(even)::before {
+    content: none;
+  }
+}
+
+@media (min-width: 984px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .step:nth-child(3n + 1)::before {
+    width: calc(300% + 96px);
+  }
+
+  .step:not(:nth-child(3n + 1))::before {
+    content: none;
+  }
 }
 
 .stepNo {
