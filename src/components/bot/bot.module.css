@@ -194,19 +194,17 @@
 
 .benefit {
   display: flex;
-  align-items: baseline;
-  gap: 24px;
+  align-items: flex-start;
+  gap: 20px;
   padding-block: 30px;
   border-top: 1px solid var(--bot-line);
 }
 
-.benefitNo {
+/* A checkmark in the logo's royal blue, level with the first line of text. */
+.benefitCheck {
   flex: none;
-  font-family: var(--bot-logo-font);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--bot-gold-deep);
+  margin-top: 3px;
+  color: var(--bot-blue);
 }
 
 .bodyText {

@@ -62,9 +62,11 @@ export default function BotPage({ lang }: { lang: BotLang }) {
         <section className={`${s.wrap} ${s.section}`}>
           <SectionTitle>{t.benefitsTitle}</SectionTitle>
           <ul className={s.benefits}>
-            {t.benefits.map((b, i) => (
+            {t.benefits.map((b) => (
               <li key={b.lead} className={s.benefit}>
-                <span className={s.benefitNo} dir="ltr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <svg className={s.benefitCheck} aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M4.5 12.5l5 5 10-10.5" />
+                </svg>
                 <p className={s.bodyText}>
                   <strong className={s.lead}>{b.lead}</strong>
                   {b.rest}
