@@ -3,12 +3,15 @@ import { CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/contact';
 import ChatDemo from './ChatDemo';
 import s from './bot.module.css';
 
-/** A section title with the logo's blue line under it. */
-function SectionTitle({ children }: { children: string }) {
+/**
+ * A section title. By default it sits at the start of the line with the
+ * logo's blue line under it; `centered` puts it in the middle with no line.
+ */
+function SectionTitle({ children, centered = false }: { children: string; centered?: boolean }) {
   return (
-    <div className={s.titleBlock}>
+    <div className={`${s.titleBlock} ${centered ? s.titleCentered : ''}`}>
       <h2 className={s.title}>{children}</h2>
-      <span className={s.underline} aria-hidden="true" />
+      {!centered && <span className={s.underline} aria-hidden="true" />}
     </div>
   );
 }
@@ -51,7 +54,6 @@ export default function BotPage({ lang }: { lang: BotLang }) {
         <section className={s.hero}>
           <div className={s.heroInner}>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
-            <span className={s.heroLine} aria-hidden="true" />
             <p className={s.heroSub}>{t.sub}</p>
             <BotButton label={t.cta} />
           </div>
@@ -60,7 +62,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
 
       <main>
         <section className={`${s.wrap} ${s.section}`}>
-          <SectionTitle>{t.benefitsTitle}</SectionTitle>
+          <SectionTitle centered>{t.benefitsTitle}</SectionTitle>
           <ul className={s.benefits}>
             {t.benefits.map((b) => (
               <li key={b.lead} className={s.benefit}>

@@ -28,6 +28,12 @@
   gap: 18px;
 }
 
+/* A title in the middle of the page, with no line under it. */
+.titleCentered {
+  align-items: center;
+  text-align: center;
+}
+
 .title {
   margin: 0;
   font-weight: 800;
@@ -156,13 +162,6 @@
   font-size: clamp(52px, 9.6vw, 136px);
   line-height: 1.12;
   text-wrap: balance;
-}
-
-.heroLine {
-  width: clamp(72px, 9vw, 132px);
-  height: 6px;
-  border-radius: 3px;
-  background: var(--bot-blue);
 }
 
 .heroSub {
