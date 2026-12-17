@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { LangProvider, useLang } from '@/context/LangContext';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 const content = {
   en: {
@@ -96,7 +97,7 @@ function ThankYouContent() {
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             <a
-              href="https://wa.me/972522424677"
+              href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2.5 px-8 py-4 rounded-xl font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:brightness-110"

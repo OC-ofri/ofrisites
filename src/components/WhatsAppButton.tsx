@@ -3,11 +3,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLang } from '@/context/LangContext';
+import { WHATSAPP_URL } from '@/lib/contact';
 
-// TODO: Replace with your WhatsApp Business URL once the account is set up.
-// Business URL format: https://wa.me/[your-business-number]
-// You can also add a pre-filled message: https://wa.me/[number]?text=Hello%2C%20I%27m%20interested%20in%20your%20services
-const WHATSAPP_URL = 'https://wa.me/972522424677';
 
 export default function WhatsAppButton() {
   const [hovered, setHovered] = useState(false);
