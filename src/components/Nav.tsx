@@ -8,7 +8,6 @@ const navContent = {
   en: {
     links: [
       { label: 'Services', href: '#services', id: 'services' },
-      { label: 'Portfolio', href: '#portfolio', id: 'portfolio' },
       { label: 'About', href: '#about', id: 'about' },
       { label: 'Pricing', href: '#pricing', id: 'pricing' },
       { label: 'Contact', href: '#contact', id: 'contact' },
@@ -18,7 +17,6 @@ const navContent = {
   he: {
     links: [
       { label: 'שירותים', href: '#services', id: 'services' },
-      { label: 'עבודות', href: '#portfolio', id: 'portfolio' },
       { label: 'אודות', href: '#about', id: 'about' },
       { label: 'מחירים', href: '#pricing', id: 'pricing' },
       { label: 'צור קשר', href: '#contact', id: 'contact' },

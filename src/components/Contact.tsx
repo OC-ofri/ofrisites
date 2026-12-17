@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLang } from '@/context/LangContext';
+import { CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/contact';
 
 const content = {
   en: {
@@ -12,8 +13,8 @@ const content = {
     h2gold: 'remarkable',
     sub: "Tell us about your project. We'll respond within 24 hours.",
     points: [
-      { icon: '✉', label: 'Email', value: 'ofrikorenn@gmail.com', href: 'mailto:ofrikorenn@gmail.com' },
-      { icon: '💬', label: 'WhatsApp', value: 'Message us directly', href: 'https://wa.me/972522424677' },
+      { icon: '✉', label: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+      { icon: '💬', label: 'WhatsApp', value: 'Message us directly', href: WHATSAPP_URL },
       { icon: '🌐', label: 'Location', value: 'Remote · Worldwide', href: undefined },
     ],
     fields: {
@@ -35,8 +36,8 @@ const content = {
     h2gold: 'יוצא דופן',
     sub: 'ספר לנו על הפרויקט שלך. נחזור אליך תוך 24 שעות.',
     points: [
-      { icon: '✉', label: 'אימייל', value: 'ofrikorenn@gmail.com', href: 'mailto:ofrikorenn@gmail.com' },
-      { icon: '💬', label: 'וואטסאפ', value: 'שלח לנו הודעה', href: 'https://wa.me/972522424677' },
+      { icon: '✉', label: 'אימייל', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+      { icon: '💬', label: 'וואטסאפ', value: 'שלח לנו הודעה', href: WHATSAPP_URL },
       { icon: '🌐', label: 'מיקום', value: 'מרחוק · בכל מקום', href: undefined },
     ],
     fields: {

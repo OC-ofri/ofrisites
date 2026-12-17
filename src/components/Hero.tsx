@@ -9,14 +9,12 @@ const content = {
     h1accent: 'built smarter',
     sub: 'Websites, automations, and AI assistants — so your business grows faster.',
     cta1: 'Book a Call',
-    cta2: 'See Our Work',
   },
   he: {
     h1: 'העסק שלך',
     h1accent: 'חכם יותר',
     sub: 'אתרים, אוטומציות ועוזרי AI — כדי שהעסק שלך יצמח מהר יותר.',
     cta1: 'קביעת שיחה',
-    cta2: 'הצג עבודות',
   },
 };
 
@@ -64,19 +62,6 @@ export default function Hero() {
             >
               {t.cta1}
               <span className="transition-transform duration-200 group-hover:translate-x-1">{lang === 'he' ? '←' : '→'}</span>
-            </a>
-            <a
-              href="#portfolio"
-              className="inline-flex items-center text-sm font-medium transition-colors duration-200 hover:text-white"
-              style={{
-                fontFamily: 'var(--font-body)',
-                color: 'var(--white-70)',
-                textDecoration: 'underline',
-                textUnderlineOffset: '4px',
-                textDecorationColor: 'rgba(255,255,255,0.2)',
-              }}
-            >
-              {t.cta2}
             </a>
           </motion.div>
         </div>
