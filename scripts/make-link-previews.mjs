@@ -3,8 +3,8 @@
  * (1200 x 630, the picture WhatsApp, Facebook and others show beside a link).
  *
  * The headline and the line under it are read from the running page, so the
- * pictures always carry the page's own words, font and colors. Run it again
- * after one of those two lines changes:
+ * pictures always carry the page's own words, fonts and colors. Run it again
+ * after one of those two lines, or the headline typeface, changes:
  *
  *   npm run build && npx next start -p 3460     (in one terminal)
  *   node scripts/make-link-previews.mjs          (in another)
@@ -49,9 +49,8 @@ for (const [lang, path] of Object.entries(PAGES)) {
     );
     card.append(
       logo,
-      part(`margin-top:46px;padding-block:6px;font-weight:900;font-size:${rtl ? 124 : 116}px;line-height:1.1;letter-spacing:-0.01em;white-space:nowrap;` + gold, headline),
-      part('width:120px;height:6px;border-radius:3px;background:#3554bd;margin-top:26px'),
-      part('margin-top:30px;max-width:920px;font-size:34px;font-weight:500;line-height:1.5;text-align:center;text-wrap:balance', sub),
+      part(`margin-top:46px;padding-block:6px;font-family:var(--bot-display-font);font-weight:900;font-size:${rtl ? 132 : 116}px;line-height:1.1;white-space:nowrap;` + gold, headline),
+      part('margin-top:38px;max-width:920px;font-size:34px;font-weight:500;line-height:1.5;text-align:center;text-wrap:balance', sub),
     );
     document.body.append(card);
   }, GOLD);
