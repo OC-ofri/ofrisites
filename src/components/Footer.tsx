@@ -3,11 +3,11 @@
 import { useLang } from '@/context/LangContext';
 
 const content = {
-  en: { links: ['Services', 'Pricing', 'Contact', 'Privacy'], copy: 'All rights reserved.' },
-  he: { links: ['שירותים', 'מחירים', 'צור קשר', 'פרטיות'], copy: 'כל הזכויות שמורות.' },
+  en: { links: ['Services', 'Contact', 'Privacy'], copy: 'All rights reserved.' },
+  he: { links: ['שירותים', 'צור קשר', 'פרטיות'], copy: 'כל הזכויות שמורות.' },
 };
 
-const hrefs = ['#services', '#pricing', '#contact', '/privacy'];
+const hrefs = ['#services', '#contact', '/privacy'];
 
 export default function Footer() {
   const { lang } = useLang();

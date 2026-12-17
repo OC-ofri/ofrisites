@@ -15,7 +15,7 @@ const content = {
     points: [
       { icon: '✉', label: 'Email', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
       { icon: '💬', label: 'WhatsApp', value: 'Message us directly', href: WHATSAPP_URL },
-      { icon: '🌐', label: 'Location', value: 'Remote · Worldwide', href: undefined },
+      { icon: '🌐', label: 'Location', value: 'Israel · Remote', href: undefined },
     ],
     fields: {
       name: 'Name', business: 'Business', email: 'Email', message: 'Message',
@@ -23,7 +23,7 @@ const content = {
       service: 'Service', servicePh: 'Select a service',
       serviceOpts: ['Landing Page / Website', 'AI-Powered Bot', 'Automations', 'Not sure — help me decide'],
       budget: 'Budget', budgetPh: 'Select a range',
-      budgetOpts: ['Under $1,000', '$1,000 – $3,000', '$3,000 – $7,000', '$7,000+'],
+      budgetOpts: ['Under ₪3,500', '₪3,500 – ₪10,000', '₪10,000 – ₪25,000', '₪25,000+'],
       submit: 'Send Message', sending: 'Sending...',
       successTitle: 'Message sent!', successSub: "We'll be in touch within 24 hours.",
       response: '⚡ Response within 24 hours',
@@ -38,7 +38,7 @@ const content = {
     points: [
       { icon: '✉', label: 'אימייל', value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
       { icon: '💬', label: 'וואטסאפ', value: 'שלח לנו הודעה', href: WHATSAPP_URL },
-      { icon: '🌐', label: 'מיקום', value: 'מרחוק · בכל מקום', href: undefined },
+      { icon: '🌐', label: 'מיקום', value: 'ישראל · מרחוק', href: undefined },
     ],
     fields: {
       name: 'שם', business: 'עסק', email: 'אימייל', message: 'הערות',

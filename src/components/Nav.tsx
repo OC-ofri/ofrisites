@@ -9,7 +9,6 @@ const navContent = {
     links: [
       { label: 'Services', href: '#services', id: 'services' },
       { label: 'About', href: '#about', id: 'about' },
-      { label: 'Pricing', href: '#pricing', id: 'pricing' },
       { label: 'Contact', href: '#contact', id: 'contact' },
     ],
     cta: 'Book a Call',
@@ -18,7 +17,6 @@ const navContent = {
     links: [
       { label: 'שירותים', href: '#services', id: 'services' },
       { label: 'אודות', href: '#about', id: 'about' },
-      { label: 'מחירים', href: '#pricing', id: 'pricing' },
       { label: 'צור קשר', href: '#contact', id: 'contact' },
     ],
     cta: 'קביעת שיחה',
