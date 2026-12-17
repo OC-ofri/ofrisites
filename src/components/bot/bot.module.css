@@ -201,7 +201,7 @@
 
 .benefits {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
   column-gap: 72px;
   margin: 0;
   padding: 0;
@@ -209,41 +209,11 @@
 }
 
 .benefit {
-  position: relative;
   display: flex;
   align-items: flex-start;
   gap: 20px;
   padding-block: 30px;
-}
-
-/*
- * The line above a row of the list. It is drawn by the row's first line
- * only, across every column and the gaps between them, so it runs in one
- * piece from edge to edge.
- */
-.benefit::before,
-.step::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--bot-line);
-}
-
-@media (min-width: 1000px) {
-  .benefits {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .benefit:nth-child(odd)::before {
-    width: calc(200% + 72px);
-  }
-
-  .benefit:nth-child(even)::before {
-    content: none;
-  }
+  border-top: 1px solid var(--bot-line);
 }
 
 /* A checkmark in the logo's royal blue, level with the first line of text. */
@@ -294,9 +264,19 @@
 
 /* ── The chat in the phone ───────────────────────────────────────────────── */
 
+/*
+ * The chat's section is a touch lighter than the page. It has no line above
+ * or below it: its ground fades in from the section before it and out into
+ * the section after it, so the page reads as one continuous surface.
+ */
 .demoBand {
-  background: var(--bot-ground-raised);
-  border-block: 1px solid rgba(201, 206, 222, 0.12);
+  background: linear-gradient(
+    180deg,
+    var(--bot-ground) 0,
+    var(--bot-ground-raised) 220px,
+    var(--bot-ground-raised) calc(100% - 220px),
+    var(--bot-ground) 100%
+  );
 }
 
 /*
@@ -343,48 +323,19 @@
 
 .steps {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 48px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* The line above the steps is one piece too (see `.benefit::before`). */
 .step {
-  position: relative;
   display: flex;
   flex-direction: column;
   gap: 18px;
   padding-top: 26px;
-}
-
-@media (min-width: 656px) and (max-width: 983.98px) {
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .step:nth-child(odd)::before {
-    width: calc(200% + 48px);
-  }
-
-  .step:nth-child(even)::before {
-    content: none;
-  }
-}
-
-@media (min-width: 984px) {
-  .steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .step:nth-child(3n + 1)::before {
-    width: calc(300% + 96px);
-  }
-
-  .step:not(:nth-child(3n + 1))::before {
-    content: none;
-  }
+  border-top: 1px solid var(--bot-line);
 }
 
 .stepNo {
