@@ -17,7 +17,8 @@ The two folders in brackets are Next.js route groups, one per language: each has
 
 - **The words** of the bot page, both languages, and the chat inside the phone: `src/content/botPage.ts`. The Hebrew lines are approved text; a change needs the owner's ok.
 - **The WhatsApp number and the email**: `src/lib/contact.ts`. Every button reads them from there.
-- **The look**: colors and fonts in `src/app/bot.css`, the sections in `src/components/bot/bot.module.css`, the phone and its chat in `src/components/bot/chat.module.css`.
+- **The typefaces**: the font files in `src/fonts/` (served from the site, not from Google), loaded in `src/lib/fonts.ts`. Heebo for the text, Frank Ruhl Libre for the headline and the titles.
+- **The look**: colors in `src/app/bot.css`, the sections in `src/components/bot/bot.module.css`, the phone and its chat in `src/components/bot/chat.module.css`.
 - **The page itself**: `src/components/bot/BotPage.tsx`; the animated chat is `ChatDemo.tsx`. The header and the footer are shared with the privacy policy: `SiteHeader.tsx`, `SiteFooter.tsx`.
 - **The privacy policy**: its words in `src/content/privacyPolicy.ts` (both languages; a change of wording is a change to a legal text), its layout in `src/components/policy/`.
 - **The browser icon**: `src/app/icon.png`, `apple-icon.png`, `favicon.ico`, cut from the OKAI logo.

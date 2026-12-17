@@ -16,9 +16,13 @@
   --bot-soft: #c9cede;
   --bot-line: rgba(201, 206, 222, 0.2);
   --bot-gold-ramp: linear-gradient(180deg, var(--bot-gold-light) 0%, var(--bot-gold) 45%, var(--bot-gold-deep) 100%);
-  --bot-font: var(--font-bot), Arial, sans-serif;
-  /* Headlines and titles. Falls back to the text typeface, then to a system serif. */
-  --bot-display-font: var(--font-display), var(--font-bot), 'Times New Roman', serif;
+  /*
+   * Each typeface is two files (Hebrew, then Latin with digits and
+   * punctuation), so each stack names both. See src/lib/fonts.ts.
+   */
+  --bot-font: var(--font-bot-he), var(--font-bot-latin), Arial, sans-serif;
+  /* Headlines and titles. */
+  --bot-display-font: var(--font-display-he), var(--font-display-latin), 'Times New Roman', serif;
   --bot-logo-font: Arial, 'Liberation Sans', Helvetica, sans-serif;
 }
 
