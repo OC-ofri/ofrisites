@@ -21,14 +21,14 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 4, 2026',
+    updated: 'Last updated: December 18, 2026',
     intro:
-      'OKAI builds business websites and WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
+      'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
       {
         heading: 'Who we are',
         paras: [
-          "The party responsible for the data described in this policy is Ofri Koren, sole proprietor (עוסק פטור), registered business name OFRISITES, operating under the brand OKAI, based in Kiryat Malachi, Israel. We build business websites and WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
+          "The party responsible for the data described in this policy is Ofri Koren, sole proprietor (עוסק פטור), registered business name OFRISITES, operating under the brand OKAI, based in Kiryat Malachi, Israel. We build WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
           `You can contact us about anything in this policy at ${CONTACT_EMAIL}.`,
         ],
       },
@@ -119,7 +119,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'This website',
         paras: [
-          'If you use the contact form on this site, we receive the name, contact details and message you typed. Resend, an email delivery service, delivers it to our inbox, and we use it only to reply to you. This site does not run analytics or advertising trackers.',
+          "This site has no forms and does not ask you for any personal details. Its buttons open a WhatsApp chat with OKAI's own assistant, and this policy applies to that chat too. This site does not run analytics or advertising trackers.",
         ],
       },
       {
@@ -133,14 +133,14 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 4 בדצמבר 2026',
+    updated: 'עדכון אחרון: 18 בדצמבר 2026',
     intro:
-      'OKAI בונה אתרים עסקיים ועוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
+      'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
       {
         heading: 'מי אנחנו',
         paras: [
-          'האחראי למידע המתואר במדיניות הזו הוא עופרי קורן (Ofri Koren), עוסק פטור, ששם העסק הרשום שלו הוא OFRISITES והוא פועל תחת המותג OKAI, מקרית מלאכי, ישראל. אנחנו בונים אתרים עסקיים ועוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
+          'האחראי למידע המתואר במדיניות הזו הוא עופרי קורן (Ofri Koren), עוסק פטור, ששם העסק הרשום שלו הוא OFRISITES והוא פועל תחת המותג OKAI, מקרית מלאכי, ישראל. אנחנו בונים עוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
           `לכל שאלה על המדיניות הזו אפשר לפנות אלינו: ${CONTACT_EMAIL}.`,
         ],
       },
@@ -231,7 +231,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'האתר הזה',
         paras: [
-          'אם מילאתם את טופס יצירת הקשר באתר, אנחנו מקבלים את השם, פרטי הקשר וההודעה שכתבתם. Resend, שירות שליחת מיילים, מעביר אותם לתיבת הדואר שלנו, ואנחנו משתמשים בהם רק כדי לחזור אליכם. האתר לא מפעיל כלי אנליטיקה או מעקב פרסומי.',
+          'באתר אין טפסים, והוא לא מבקש מכם שום פרט אישי. הכפתורים באתר פותחים שיחת וואטסאפ עם העוזר של OKAI, והמדיניות הזו חלה גם על השיחה הזו. האתר לא מפעיל כלי אנליטיקה או מעקב פרסומי.',
         ],
       },
       {
