@@ -62,17 +62,32 @@
   font-weight: 800;
   text-decoration: none;
   box-shadow: 0 14px 48px rgba(216, 173, 72, 0.28);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  /* The spring: the button overshoots a touch on its way back from a press. */
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .cta:hover {
   color: var(--bot-ink);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 56px rgba(216, 173, 72, 0.4);
 }
 
+/* The lift is for a mouse only: on a touch screen "hover" sticks after a tap. */
+@media (hover: hover) {
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 56px rgba(216, 173, 72, 0.4);
+  }
+}
+
+/* Pressed: gives a little, fast; it springs back on release. */
 .cta:active {
-  transform: translateY(0);
+  transform: scale(0.96);
+  box-shadow: 0 8px 28px rgba(216, 173, 72, 0.24);
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
 }
 
 /* ── Top: header and headline, over the logo's navy glow ─────────────────── */
@@ -206,6 +221,34 @@
   color: var(--bot-blue);
 }
 
+/*
+ * The checkmark draws itself when its line scrolls into view. Its path is one
+ * unit long (pathLength), so one dash covers it; a line still below the
+ * screen waits with the dash pushed off the path.
+ */
+.benefitCheck path {
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 0;
+}
+
+.benefit[data-reveal='wait'] .benefitCheck path {
+  stroke-dashoffset: 1;
+}
+
+.benefit[data-reveal='in'] .benefitCheck path {
+  animation: drawCheck 560ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .bodyText {
   margin: 0;
   font-size: 20px;
@@ -224,18 +267,36 @@
   border-block: 1px solid rgba(201, 206, 222, 0.12);
 }
 
+/*
+ * Side by side: the words and the gold button in one column, centered
+ * against the phone. The two empty rows share the height that is left.
+ */
 .demo {
   padding-block: 112px 128px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 72px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 348px);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    '. phone'
+    'text phone'
+    'cta phone'
+    '. phone';
+  column-gap: 72px;
 }
 
 .demoText {
-  flex: 1 1 380px;
+  grid-area: text;
   min-width: 0;
+}
+
+.demoPhone {
+  grid-area: phone;
+  min-width: 0;
+}
+
+.demoCta {
+  grid-area: cta;
+  margin-top: 40px;
 }
 
 .demoSub {
@@ -332,6 +393,31 @@
   text-decoration: none;
 }
 
+/* One column: the words, the phone, then the gold button under the phone. */
+@media (max-width: 860px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'text'
+      'phone'
+      'cta';
+  }
+
+  .demoPhone {
+    justify-self: center;
+    width: 100%;
+    max-width: 348px;
+    margin-top: 72px;
+  }
+
+  /* The phone's round button hangs 32px under it; the gold button clears it. */
+  .demoCta {
+    justify-self: center;
+    margin-top: 76px;
+  }
+}
+
 @media (max-width: 640px) {
   .hero {
     min-height: 0;
@@ -344,8 +430,15 @@
   }
 
   .demo {
-    padding-block: 80px 104px;
-    gap: 48px;
+    padding-block: 80px 88px;
+  }
+
+  .demoPhone {
+    margin-top: 48px;
+  }
+
+  .demoCta {
+    margin-top: 72px;
   }
 
   .bottomCta {
@@ -358,7 +451,17 @@
     transition: none;
   }
 
-  .cta:hover {
+  .cta:hover,
+  .cta:active {
     transform: none;
+  }
+
+  .cta:active {
+    filter: brightness(0.94);
+  }
+
+  .benefit[data-reveal] .benefitCheck path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }

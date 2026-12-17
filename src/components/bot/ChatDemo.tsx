@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
+import ChatBubble from './ChatBubble';
 import s from './chat.module.css';
 
 /**
@@ -9,7 +10,8 @@ import s from './chat.module.css';
  * one message after another.
  *
  *  - poster   the chat is shown from its start, before anything played;
- *  - playing  messages arrive one at a time (the bot "types" before each of its own);
+ *  - playing  messages arrive one at a time (the bot "types" before each of its own,
+ *             and the typing dots open into the message);
  *  - paused   stopped where it was;
  *  - done     the whole chat is shown, scrolled to its last message.
  *
@@ -34,13 +36,17 @@ interface ChatDemoProps {
 export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [phase, setPhase] = useState<Phase>('poster');
   const [shown, setShown] = useState(0);
+  /** Counts the plays, so every play starts with fresh bubbles. */
+  const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const autoStarted = useRef(false);
 
   const next: ChatLine | undefined = script[shown];
-  const visible = phase === 'poster' ? script : script.slice(0, shown);
-  const typing = phase === 'playing' && next?.from === 'bot';
+  // The bot's next line is already in the chat as typing dots. The dots stay
+  // while the chat is paused.
+  const typing = phase !== 'poster' && next?.from === 'bot';
+  const visible = phase === 'poster' ? script : script.slice(0, shown + (typing ? 1 : 0));
 
   // One step of the chat per timer.
   useEffect(() => {
@@ -69,6 +75,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       ([entry]) => {
         if (!entry.isIntersecting || autoStarted.current) return;
         autoStarted.current = true;
+        setRun((n) => n + 1);
         setShown(0);
         setPhase('playing');
       },
@@ -85,6 +92,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     } else if (phase === 'paused') {
       setPhase('playing');
     } else {
+      setRun((n) => n + 1);
       setShown(0);
       setPhase('playing');
     }
@@ -101,19 +109,10 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
             <span className={s.avatar} dir="ltr" aria-hidden="true">OKAI</span>
             <span className={s.chatName} dir="ltr">OKAI</span>
           </div>
-          <div className={s.list} ref={listRef}>
+          <div className={`${s.list} ${phase === 'paused' ? s.held : ''}`} ref={listRef}>
             {visible.map((line, i) => (
-              <p key={i} className={`${s.bubble} ${line.from === 'bot' ? s.bot : s.customer} ${phase === 'poster' ? '' : s.arrive}`}>
-                {line.text}
-              </p>
+              <ChatBubble key={`${run}-${i}`} line={line} typing={typing && i === shown} animate={phase !== 'poster'} />
             ))}
-            {typing && (
-              <p className={`${s.bubble} ${s.bot} ${s.typing}`} aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </p>
-            )}
           </div>
         </div>
       </div>

@@ -1,6 +1,9 @@
 import { botPage, chatScript, type BotLang } from '@/content/botPage';
 import { CONTACT_EMAIL, WHATSAPP_URL } from '@/lib/contact';
 import ChatDemo from './ChatDemo';
+import ChatIcon from './ChatIcon';
+import RevealList from './RevealList';
+import StickyCta from './StickyCta';
 import s from './bot.module.css';
 
 /**
@@ -16,13 +19,15 @@ function SectionTitle({ children, centered = false }: { children: string; center
   );
 }
 
-/** The page's one button: it opens a WhatsApp chat with the OKAI line. */
+/**
+ * The page's one button: it opens a WhatsApp chat with the OKAI line.
+ * `data-hides-bar` tells the phone's gold bar to step aside while this
+ * button is on screen.
+ */
 function BotButton({ label }: { label: string }) {
   return (
-    <a className={s.cta} href={WHATSAPP_URL} target="_blank" rel="noopener">
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.1A8.5 8.5 0 1 1 21 11.5z" />
-      </svg>
+    <a className={s.cta} href={WHATSAPP_URL} target="_blank" rel="noopener" data-hides-bar>
+      <ChatIcon />
       <span>{label}</span>
     </a>
   );
@@ -30,7 +35,8 @@ function BotButton({ label }: { label: string }) {
 
 /**
  * The whole OKAI bot page in one language. It is rendered on the server;
- * only the chat inside the phone runs in the browser.
+ * the chat inside the phone, the checkmarks' drawing and the phone's gold
+ * bar run in the browser.
  */
 export default function BotPage({ lang }: { lang: BotLang }) {
   const t = botPage[lang];
@@ -63,11 +69,11 @@ export default function BotPage({ lang }: { lang: BotLang }) {
       <main>
         <section className={`${s.wrap} ${s.section}`}>
           <SectionTitle centered>{t.benefitsTitle}</SectionTitle>
-          <ul className={s.benefits}>
+          <RevealList className={s.benefits}>
             {t.benefits.map((b) => (
               <li key={b.lead} className={s.benefit}>
                 <svg className={s.benefitCheck} aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.5 12.5l5 5 10-10.5" />
+                  <path d="M4.5 12.5l5 5 10-10.5" pathLength={1} />
                 </svg>
                 <p className={s.bodyText}>
                   <strong className={s.lead}>{b.lead}</strong>
@@ -75,7 +81,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
                 </p>
               </li>
             ))}
-          </ul>
+          </RevealList>
         </section>
 
         <section className={s.demoBand}>
@@ -84,7 +90,12 @@ export default function BotPage({ lang }: { lang: BotLang }) {
               <h2 className={s.title}>{t.demoTitle}</h2>
               <p className={s.demoSub}>{t.demoSub}</p>
             </div>
-            <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
+            <div className={s.demoPhone}>
+              <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
+            </div>
+            <div className={s.demoCta}>
+              <BotButton label={t.cta} />
+            </div>
           </div>
         </section>
 
@@ -106,7 +117,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
           <BotButton label={t.cta} />
         </section>
-        <footer className={`${s.wrap} ${s.footer}`}>
+        <footer className={`${s.wrap} ${s.footer}`} data-hides-bar>
           <span className={s.footerWord} dir="ltr">OKAI</span>
           <div className={s.footerLinks}>
             <a className={`${s.footerLink} ${s.footerLinkPlain}`} href={`mailto:${CONTACT_EMAIL}`} dir="ltr">{CONTACT_EMAIL}</a>
@@ -114,6 +125,8 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           </div>
         </footer>
       </div>
+
+      <StickyCta label={t.cta} />
     </div>
   );
 }
