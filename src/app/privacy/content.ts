@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 4, 2026',
+    updated: 'Last updated: December 18, 2026',
     intro:
       'OKAI builds business websites and WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -45,6 +45,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'Your phone number — the WhatsApp number you message from.',
           'The name you share in the chat, so the business knows who the appointment is for.',
           'Your messages — the content of the conversation between you and the assistant.',
+          'Voice notes — if you send one, the recording is turned into text so the assistant can read it. We keep the text as part of the conversation, not the recording.',
           'Your appointment details — the service, date, time and status of your bookings.',
           "WhatsApp profile details, such as your profile name, can arrive with a message's technical data. We do not store them.",
         ],
@@ -75,8 +76,11 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           "Vercel — hosts the assistant's software.",
           'Supabase — hosts the database where conversations and appointment records are stored.',
           "Anthropic — provides the AI model (Claude) that reads the conversation and drafts the assistant's replies.",
+          'Soniox — turns voice notes into text. The recording and its text are deleted from Soniox right after; if that ever fails, Soniox deletes them by itself after 30 days.',
+          "The business's calendar service (for example Google Calendar) — for businesses that keep their appointments in an online calendar, each booking (name, service, date, time, phone number and answers to the business's questions) is written into that business's own calendar.",
         ],
         after: [
+          "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers.",
           'Beyond these providers and the business you are messaging, we do not share personal data with anyone.',
         ],
       },
@@ -133,7 +137,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 4 בדצמבר 2026',
+    updated: 'עדכון אחרון: 18 בדצמבר 2026',
     intro:
       'OKAI בונה אתרים עסקיים ועוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
@@ -157,6 +161,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'מספר הטלפון שלכם — המספר שממנו שלחתם הודעה בוואטסאפ.',
           'השם שמסרתם בשיחה, כדי שהעסק יידע למי התור.',
           'ההודעות שלכם — תוכן השיחה ביניכם לבין העוזר.',
+          'הודעות קוליות — אם שלחתם הקלטה, היא מומרת לטקסט כדי שהעוזר יוכל לקרוא אותה. אנחנו שומרים את הטקסט כחלק מהשיחה, ולא את ההקלטה.',
           'פרטי התור — השירות, התאריך, השעה והסטטוס של ההזמנות שלכם.',
           'פרטי פרופיל וואטסאפ, כמו שם הפרופיל, יכולים להגיע עם המידע הטכני של הודעה. אנחנו לא שומרים אותם.',
         ],
@@ -187,8 +192,11 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'Vercel — מארחת את התוכנה של העוזר.',
           'Supabase — מארחת את מסד הנתונים שבו נשמרות השיחות ורשומות התורים.',
           'Anthropic — מספקת את מודל ה-AI‏ (Claude) שקורא את השיחה ומנסח את תשובות העוזר.',
+          'Soniox — ממירה הודעות קוליות לטקסט. ההקלטה והטקסט נמחקים מ-Soniox מיד אחר כך, ואם זה לא מצליח, Soniox מוחקת אותם בעצמה אחרי 30 יום.',
+          'שירות היומן של העסק (למשל יומן Google) — בעסקים שמנהלים את התורים ביומן מקוון, כל תור (שם, שירות, תאריך, שעה, מספר טלפון והתשובות לשאלות של העסק) נרשם ביומן של העסק עצמו.',
         ],
         after: [
+          'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו.',
           'מעבר לספקים האלה ולעסק שאתם מדברים איתו, אנחנו לא משתפים מידע אישי עם אף גורם אחר.',
         ],
       },
