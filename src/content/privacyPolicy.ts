@@ -28,7 +28,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'Who we are',
         paras: [
-          "The party responsible for the data described in this policy is Ofri Koren, sole proprietor (עוסק פטור), registered business name OFRISITES, operating under the brand OKAI, based in Kiryat Malachi, Israel. We build WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
+          "OKAI is run by Ofri Koren, sole proprietor (עוסק פטור), registered business name OFRISITES, operating under the brand OKAI, based in Kiryat Malachi, Israel. We are responsible for the data of this website and of chats with OKAI's own assistant. When you message a business that uses an OKAI assistant, that business is responsible for your data, and we process it on its behalf (see section 05). We build WhatsApp booking assistants that let a business's customers book, change and cancel appointments over WhatsApp.",
           `You can contact us about anything in this policy at ${CONTACT_EMAIL}.`,
         ],
       },
@@ -144,7 +144,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'מי אנחנו',
         paras: [
-          'האחראי למידע המתואר במדיניות הזו הוא עופרי קורן (Ofri Koren), עוסק פטור, ששם העסק הרשום שלו הוא OFRISITES והוא פועל תחת המותג OKAI, מקרית מלאכי, ישראל. אנחנו בונים עוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
+          'את OKAI מפעיל עופרי קורן (Ofri Koren), עוסק פטור, ששם העסק הרשום שלו הוא OFRISITES והוא פועל תחת המותג OKAI, מקרית מלאכי, ישראל. אנחנו אחראים למידע של האתר הזה ושל שיחות עם העוזר של OKAI עצמו. כשאתם כותבים לעסק שמשתמש בעוזר של OKAI, העסק הזה אחראי למידע שלכם, ואנחנו מעבדים אותו בשמו (ראו סעיף 05). אנחנו בונים עוזרי וואטסאפ שמאפשרים ללקוחות של עסק לקבוע, לשנות ולבטל תורים בוואטסאפ.',
           `לכל שאלה על המדיניות הזו אפשר לפנות אלינו: ${CONTACT_EMAIL}.`,
         ],
       },
