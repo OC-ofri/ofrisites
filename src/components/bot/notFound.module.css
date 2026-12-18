@@ -1,0 +1,36 @@
+/* The screen for an unknown address: the page fills the screen, the line and
+   the button sit in the middle of it, over the logo's navy glow. */
+
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.fill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 80px 24px 120px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 0.08em;
+  font-family: var(--bot-display-font);
+  font-weight: 900;
+  font-size: clamp(40px, 6.4vw, 88px);
+  line-height: 1.15;
+  text-wrap: balance;
+}

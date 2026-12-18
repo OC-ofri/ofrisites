@@ -97,7 +97,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       { lead: 'בלי התחייבות:', rest: ' מפסיקים בהודעת וואטסאפ אחת.' },
     ],
     demoTitle: 'ככה זה נראה אצל הלקוח',
-    demoSub: 'שיחה אמיתית עם הבוט של OKAI, מההודעה הראשונה ועד שהמועד נקבע.',
+    demoSub: 'שיחה עם הבוט של OKAI, מההודעה הראשונה ועד שהמועד נקבע.',
     demoPlay: 'הפעלה',
     demoPause: 'השהיה',
     demoReplay: 'הפעלה מחדש',
@@ -132,7 +132,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       { lead: 'No commitment:', rest: ' you stop with one WhatsApp message.' },
     ],
     demoTitle: 'This is what your customer sees',
-    demoSub: 'A real chat with OKAI’s bot, from the first message until the time is set.',
+    demoSub: 'A chat with OKAI’s bot, from the first message until the time is set.',
     demoPlay: 'Play',
     demoPause: 'Pause',
     demoReplay: 'Play again',
@@ -146,3 +146,12 @@ export const botPage: Record<BotLang, BotPageContent> = {
     privacy: 'Privacy policy',
   },
 };
+
+/**
+ * The screen for an address that does not exist (src/app/global-not-found.tsx).
+ * Hebrew only, like the site's front door. Approved by Ofri on 18 Dec 2026.
+ */
+export const notFoundPage = {
+  title: 'העמוד הזה לא קיים.',
+  back: 'חזרה לעמוד הראשי',
+} as const;

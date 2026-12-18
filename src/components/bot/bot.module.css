@@ -28,7 +28,7 @@
   gap: 18px;
 }
 
-/* A title in the middle of the page, with no line under it. */
+/* A section title in the middle of the page. */
 .titleCentered {
   align-items: center;
   text-align: center;
@@ -41,13 +41,6 @@
   font-size: clamp(30px, 3.5vw, 46px);
   line-height: 1.25;
   text-wrap: balance;
-}
-
-.underline {
-  width: 56px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--bot-blue);
 }
 
 .cta {
@@ -174,6 +167,14 @@
   text-align: center;
 }
 
+/* "No customer waits." is about 22% wider than the Hebrew line at the same size
+   (8.7 times the font size). On the English page the column takes the header's
+   full width and the headline stops at 122px, so it stays on one line and
+   inside the page's edges. */
+:global(html[lang='en']) .heroInner {
+  max-width: 1072px;
+}
+
 /* The soft line above the headline. It sits a little closer to the headline
    than the column's gap. */
 .eyebrow {
@@ -193,6 +194,10 @@
   font-size: clamp(52px, 9.6vw, 136px);
   line-height: 1.12;
   text-wrap: balance;
+}
+
+:global(html[lang='en']) .headline {
+  font-size: clamp(52px, 9.6vw, 122px);
 }
 
 .heroSub {
@@ -362,9 +367,9 @@
 
 .stepNo {
   align-self: flex-start;
-  font-family: var(--bot-logo-font);
-  font-size: 64px;
-  font-weight: 700;
+  font-family: var(--bot-display-font);
+  font-size: 68px;
+  font-weight: 900;
   line-height: 1;
 }
 

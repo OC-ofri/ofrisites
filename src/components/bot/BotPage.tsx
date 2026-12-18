@@ -10,14 +10,13 @@ import StickyCta from './StickyCta';
 import s from './bot.module.css';
 
 /**
- * A section title. By default it sits at the start of the line with the
- * logo's blue line under it; `centered` puts it in the middle with no line.
+ * A section title, in the middle of the page. No line under it: the blue
+ * line belongs to the logo.
  */
-function SectionTitle({ children, centered = false }: { children: string; centered?: boolean }) {
+function SectionTitle({ children }: { children: string }) {
   return (
-    <div className={`${s.titleBlock} ${centered ? s.titleCentered : ''}`}>
+    <div className={`${s.titleBlock} ${s.titleCentered}`}>
       <h2 className={s.title}>{children}</h2>
-      {!centered && <span className={s.underline} aria-hidden="true" />}
     </div>
   );
 }
@@ -63,7 +62,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
 
       <main>
         <section className={`${s.wrap} ${s.section}`}>
-          <SectionTitle centered>{t.benefitsTitle}</SectionTitle>
+          <SectionTitle>{t.benefitsTitle}</SectionTitle>
           <RevealList className={s.benefits}>
             {t.benefits.map((b) => (
               <li key={b.lead} className={s.benefit}>
