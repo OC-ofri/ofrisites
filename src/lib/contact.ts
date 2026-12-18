@@ -14,3 +14,12 @@ export const WHATSAPP_NUMBER = '972552945982';
 
 /** Link that opens a WhatsApp chat with the OKAI line. */
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
+
+/**
+ * The same link with a first message already typed for the visitor. The
+ * visitor still presses Send. A chat that opens with this text came from the
+ * site, which is how visitors from the site are counted.
+ */
+export function whatsappUrl(firstMessage: string): string {
+  return `${WHATSAPP_URL}?text=${encodeURIComponent(firstMessage)}`;
+}

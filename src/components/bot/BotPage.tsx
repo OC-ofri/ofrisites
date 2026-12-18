@@ -1,5 +1,5 @@
 import { botPage, chatScript, type BotLang } from '@/content/botPage';
-import { WHATSAPP_URL } from '@/lib/contact';
+import { whatsappUrl } from '@/lib/contact';
 import { POLICY_PATH } from '@/lib/site';
 import ChatDemo from './ChatDemo';
 import ChatIcon from './ChatIcon';
@@ -23,13 +23,13 @@ function SectionTitle({ children, centered = false }: { children: string; center
 }
 
 /**
- * The page's one button: it opens a WhatsApp chat with the OKAI line.
- * `data-hides-bar` tells the phone's gold bar to step aside while this
- * button is on screen.
+ * The page's one button: it opens a WhatsApp chat with the OKAI line, with
+ * the first message already typed. `data-hides-bar` tells the phone's gold
+ * bar to step aside while this button is on screen.
  */
-function BotButton({ label }: { label: string }) {
+function BotButton({ label, href }: { label: string; href: string }) {
   return (
-    <a className={s.cta} href={WHATSAPP_URL} target="_blank" rel="noopener" data-hides-bar>
+    <a className={s.cta} href={href} target="_blank" rel="noopener" data-hides-bar>
       <ChatIcon />
       <span>{label}</span>
     </a>
@@ -43,6 +43,7 @@ function BotButton({ label }: { label: string }) {
  */
 export default function BotPage({ lang }: { lang: BotLang }) {
   const t = botPage[lang];
+  const chatHref = whatsappUrl(t.firstMessage);
 
   return (
     <div className={s.page}>
@@ -51,9 +52,11 @@ export default function BotPage({ lang }: { lang: BotLang }) {
 
         <section className={s.hero}>
           <div className={s.heroInner}>
+            <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
             <p className={s.heroSub}>{t.sub}</p>
-            <BotButton label={t.cta} />
+            <BotButton label={t.cta} href={chatHref} />
+            <p className={s.ctaNote}>{t.ctaNote}</p>
           </div>
         </section>
       </div>
@@ -86,7 +89,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
               <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
             </div>
             <div className={s.demoCta}>
-              <BotButton label={t.cta} />
+              <BotButton label={t.cta} href={chatHref} />
             </div>
           </div>
         </section>
@@ -107,12 +110,12 @@ export default function BotPage({ lang }: { lang: BotLang }) {
       <div className={s.bottom}>
         <section className={s.bottomCta}>
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
-          <BotButton label={t.cta} />
+          <BotButton label={t.cta} href={chatHref} />
         </section>
         <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
       </div>
 
-      <StickyCta label={t.cta} />
+      <StickyCta label={t.cta} href={chatHref} />
     </div>
   );
 }

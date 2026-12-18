@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { WHATSAPP_URL } from '@/lib/contact';
 import ChatIcon from './ChatIcon';
 import s from './sticky.module.css';
 
@@ -13,7 +12,7 @@ import s from './sticky.module.css';
  * it steps aside for the footer, so it never covers a button or a link.
  * Elements that hide the bar carry `data-hides-bar`.
  */
-export default function StickyCta({ label }: { label: string }) {
+export default function StickyCta({ label, href }: { label: string; href: string }) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
@@ -48,7 +47,7 @@ export default function StickyCta({ label }: { label: string }) {
 
   return (
     <div className={`${s.bar} ${shown ? s.shown : ''}`}>
-      <a className={s.button} href={WHATSAPP_URL} target="_blank" rel="noopener">
+      <a className={s.button} href={href} target="_blank" rel="noopener">
         <ChatIcon size={20} />
         <span>{label}</span>
       </a>

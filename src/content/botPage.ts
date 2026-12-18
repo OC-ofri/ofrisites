@@ -2,8 +2,10 @@
  * Every word of the OKAI bot page, in Hebrew and in English.
  *
  * The Hebrew lines were approved by Ofri on 17 Dec 2026 and go on the page
- * word for word: a change to one of them needs his ok again. The English
- * lines are their translation.
+ * word for word: a change to one of them needs his ok again. The line above
+ * the headline, the note under the first button and the typed WhatsApp
+ * message are his picks of 18 Dec 2026. The English lines are their
+ * translation.
  */
 
 export type BotLang = 'he' | 'en';
@@ -28,9 +30,15 @@ export interface BotPageContent {
   slogan: string;
   /** The link to the page's other language. */
   otherLang: { label: string; href: string; lang: BotLang };
+  /** The soft line above the headline: it names the pain. */
+  eyebrow: string;
   headline: string;
   sub: string;
   cta: string;
+  /** The small line under the first gold button. */
+  ctaNote: string;
+  /** The message already typed for the visitor when WhatsApp opens. */
+  firstMessage: string;
   benefitsTitle: string;
   benefits: Benefit[];
   demoTitle: string;
@@ -73,9 +81,12 @@ export const botPage: Record<BotLang, BotPageContent> = {
     metaDescription: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     slogan: 'העסק שלך, חכם יותר',
     otherLang: { label: 'English', href: '/en', lang: 'en' },
+    eyebrow: 'לקוח כתב לכם בעשר בלילה. מי ענה לו?',
     headline: 'אף לקוח לא מחכה.',
     sub: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     cta: 'נסו את הבוט בוואטסאפ',
+    ctaNote: 'עונה מיד, גם עכשיו.',
+    firstMessage: 'היי, הגעתי מהאתר ואשמח לשמוע על הבוט.',
     benefitsTitle: 'מה מקבלים עם הבוט של OKAI בוואטסאפ',
     benefits: [
       { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.' },
@@ -105,9 +116,12 @@ export const botPage: Record<BotLang, BotPageContent> = {
     metaDescription: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     slogan: 'Your business, smarter',
     otherLang: { label: 'עברית', href: '/', lang: 'he' },
+    eyebrow: 'A customer wrote to you at ten at night. Who answered?',
     headline: 'No customer waits.',
     sub: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     cta: 'Try the bot on WhatsApp',
+    ctaNote: 'Answers right away, even now.',
+    firstMessage: 'Hi, I came from the website and would like to hear about the bot.',
     benefitsTitle: 'What you get with OKAI’s WhatsApp bot',
     benefits: [
       { lead: 'An instant answer', rest: ' to every WhatsApp message, at any hour.' },
