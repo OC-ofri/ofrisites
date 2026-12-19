@@ -1,0 +1,507 @@
+/* The OKAI bot page. Values follow the approved look, one section after another. */
+
+.page {
+  font-family: var(--bot-font);
+  color: var(--bot-white);
+  background: var(--bot-ground);
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+/* ── Shared pieces ───────────────────────────────────────────────────────── */
+
+.goldText {
+  background: var(--bot-gold-ramp);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+/* A section title in the middle of the page. */
+.titleCentered {
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--bot-display-font);
+  font-weight: 800;
+  font-size: clamp(30px, 3.5vw, 46px);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 16px 34px;
+  border-radius: 12px;
+  background: var(--bot-gold-ramp);
+  color: var(--bot-ink);
+  font-size: 19px;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 14px 48px rgba(216, 173, 72, 0.28);
+  /* The spring: the button overshoots a touch on its way back from a press. */
+  transition:
+    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.cta:hover {
+  color: var(--bot-ink);
+}
+
+/* The lift is for a mouse only: on a touch screen "hover" sticks after a tap. */
+@media (hover: hover) {
+  .cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 56px rgba(216, 173, 72, 0.4);
+  }
+}
+
+/* Pressed: gives a little, fast; it springs back on release. */
+.cta:active {
+  transform: scale(0.96);
+  box-shadow: 0 8px 28px rgba(216, 173, 72, 0.24);
+  transition-duration: 90ms;
+  transition-timing-function: ease-out;
+}
+
+/* ── Top: header and headline, over the logo's navy glow ─────────────────── */
+
+.top {
+  background:
+    linear-gradient(180deg, rgba(11, 12, 17, 0) 58%, var(--bot-ground) 100%),
+    radial-gradient(110% 100% at 0% 78%, var(--bot-navy) 0%, rgba(31, 44, 102, 0.4) 34%, rgba(11, 12, 17, 0) 68%);
+}
+
+.header {
+  padding-block: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* On the privacy page the logo is a link to the home page. */
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+}
+
+.logoWord {
+  font-family: var(--bot-logo-font);
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.logoLine {
+  width: 32px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bot-blue);
+}
+
+.slogan {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--bot-soft);
+}
+
+.langLink {
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--bot-soft);
+  text-decoration: none;
+  padding: 12px 4px;
+}
+
+.langLink:hover {
+  color: var(--bot-white);
+}
+
+.hero {
+  min-height: 600px;
+  padding: 56px 24px 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Wide enough for the Hebrew headline to sit on one line at its largest size. */
+.heroInner {
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+}
+
+/* "No customer waits." is about 22% wider than the Hebrew line at the same size
+   (8.7 times the font size). On the English page the column takes the header's
+   full width and the headline stops at 122px, so it stays on one line and
+   inside the page's edges. */
+:global(html[lang='en']) .heroInner {
+  max-width: 1072px;
+}
+
+/* The soft line above the headline. It sits a little closer to the headline
+   than the column's gap. */
+.eyebrow {
+  margin: 0 0 -6px;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--bot-soft);
+  text-wrap: balance;
+}
+
+.headline {
+  margin: 0;
+  font-family: var(--bot-display-font);
+  padding-bottom: 0.08em;
+  font-weight: 900;
+  font-size: clamp(52px, 9.6vw, 136px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+:global(html[lang='en']) .headline {
+  font-size: clamp(52px, 9.6vw, 122px);
+}
+
+.heroSub {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(19px, 1.9vw, 24px);
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+/* The small line under the first gold button, pulled up toward it. */
+.ctaNote {
+  margin: -12px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--bot-soft);
+}
+
+/* ── What you get ────────────────────────────────────────────────────────── */
+
+.section {
+  padding-block: 112px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr));
+  column-gap: 72px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding-block: 30px;
+  border-top: 1px solid var(--bot-line);
+}
+
+/* A checkmark in the logo's royal blue, level with the first line of text. */
+.benefitCheck {
+  flex: none;
+  margin-top: 3px;
+  color: var(--bot-blue);
+}
+
+/*
+ * The checkmark draws itself when its line scrolls into view. Its path is one
+ * unit long (pathLength), so one dash covers it; a line still below the
+ * screen waits with the dash pushed off the path.
+ */
+.benefitCheck path {
+  stroke-dasharray: 1 1.5;
+  stroke-dashoffset: 0;
+}
+
+.benefit[data-reveal='wait'] .benefitCheck path {
+  stroke-dashoffset: 1;
+}
+
+.benefit[data-reveal='in'] .benefitCheck path {
+  animation: drawCheck 560ms cubic-bezier(0.65, 0, 0.35, 1) var(--reveal-delay, 0ms) backwards;
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.bodyText {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.lead {
+  font-weight: 800;
+  color: var(--bot-gold);
+}
+
+/* ── The chat in the phone ───────────────────────────────────────────────── */
+
+/*
+ * The chat's section is a touch lighter than the page. It has no line above
+ * or below it: its ground fades in from the section before it and out into
+ * the section after it, so the page reads as one continuous surface.
+ */
+.demoBand {
+  background: linear-gradient(
+    180deg,
+    var(--bot-ground) 0,
+    var(--bot-ground-raised) 220px,
+    var(--bot-ground-raised) calc(100% - 220px),
+    var(--bot-ground) 100%
+  );
+}
+
+/*
+ * Side by side: the words and the gold button in one column, centered
+ * against the phone. The two empty rows share the height that is left.
+ */
+.demo {
+  padding-block: 112px 128px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 348px);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    '. phone'
+    'text phone'
+    'cta phone'
+    '. phone';
+  column-gap: 72px;
+}
+
+.demoText {
+  grid-area: text;
+  min-width: 0;
+}
+
+.demoPhone {
+  grid-area: phone;
+  min-width: 0;
+}
+
+.demoCta {
+  grid-area: cta;
+  margin-top: 40px;
+}
+
+.demoSub {
+  margin: 10px 0 0;
+  max-width: 460px;
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--bot-soft);
+}
+
+/* ── How to start ────────────────────────────────────────────────────────── */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+  gap: 48px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 26px;
+  border-top: 1px solid var(--bot-line);
+}
+
+.stepNo {
+  align-self: flex-start;
+  font-family: var(--bot-display-font);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* ── Bottom: the last call to the bot, over the glow again ───────────────── */
+
+.bottom {
+  background: radial-gradient(120% 110% at 100% 100%, var(--bot-navy) 0%, rgba(31, 44, 102, 0.36) 38%, rgba(11, 12, 17, 0) 72%);
+}
+
+.bottomCta {
+  padding: 120px 24px 128px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.bottomLine {
+  margin: 0;
+  font-family: var(--bot-display-font);
+  max-width: 820px;
+  font-weight: 900;
+  font-size: clamp(34px, 5vw, 64px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.footer {
+  padding-block: 28px 36px;
+  border-top: 1px solid var(--bot-line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.footerWord {
+  font-family: var(--bot-logo-font);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--bot-gold);
+}
+
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 32px;
+}
+
+.footerLink {
+  font-size: 15px;
+  color: var(--bot-white);
+  padding-block: 12px;
+}
+
+.footerLinkPlain {
+  text-decoration: none;
+}
+
+/* One column: the words, the phone, then the gold button under the phone. */
+@media (max-width: 860px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'text'
+      'phone'
+      'cta';
+  }
+
+  .demoPhone {
+    justify-self: center;
+    width: 100%;
+    max-width: 348px;
+    margin-top: 72px;
+  }
+
+  /* The phone's round button hangs 32px under it; the gold button clears it. */
+  .demoCta {
+    justify-self: center;
+    margin-top: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+    padding: 40px 24px 96px;
+  }
+
+  .section {
+    padding-block: 80px 72px;
+    gap: 40px;
+  }
+
+  .demo {
+    padding-block: 80px 88px;
+  }
+
+  .demoPhone {
+    margin-top: 48px;
+  }
+
+  .demoCta {
+    margin-top: 72px;
+  }
+
+  .bottomCta {
+    padding: 88px 24px 96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta {
+    transition: none;
+  }
+
+  .cta:hover,
+  .cta:active {
+    transform: none;
+  }
+
+  .cta:active {
+    filter: brightness(0.94);
+  }
+
+  .benefit[data-reveal] .benefitCheck path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
