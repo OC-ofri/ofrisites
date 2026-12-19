@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 18, 2026',
+    updated: 'Last updated: December 19, 2026',
     intro:
       'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -137,7 +137,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 18 בדצמבר 2026',
+    updated: 'עדכון אחרון: 19 בדצמבר 2026',
     intro:
       'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
