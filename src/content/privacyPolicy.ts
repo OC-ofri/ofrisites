@@ -81,7 +81,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           "OKAI's support requests (Google Sheets) — when a business that uses our bot writes to OKAI's line for help, a short summary of the request (date, the business's name or the phone number it wrote from, and what it asked for) is saved in OKAI's own Google Sheets file, so the request can be handled.",
         ],
         after: [
-          "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers.",
+          "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers; OKAI's support-requests file is kept by Google (Google LLC, a United States company) in its own data centers.",
           'Beyond these providers and the business you are messaging, we do not share personal data with anyone.',
         ],
       },
@@ -198,7 +198,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'פניות תמיכה של OKAI ‏(Google Sheets) — כשעסק שמשתמש בבוט שלנו פונה לקו של OKAI לעזרה, סיכום קצר של הפנייה (תאריך, שם העסק או מספר הטלפון שממנו פנה, ומה התבקש) נשמר בקובץ Google Sheets של OKAI, כדי שאפשר יהיה לטפל בה.',
         ],
         after: [
-          'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו.',
+          'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו; קובץ פניות התמיכה של OKAI נשמר אצל Google ‏(Google LLC, חברה מארצות הברית) במרכזי הנתונים שלה.',
           'מעבר לספקים האלה ולעסק שאתם מדברים איתו, אנחנו לא משתפים מידע אישי עם אף גורם אחר.',
         ],
       },
