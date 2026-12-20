@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 19, 2026',
+    updated: 'Last updated: December 20, 2026',
     intro:
       'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -78,6 +78,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           "Anthropic — provides the AI model (Claude) that reads the conversation and drafts the assistant's replies.",
           'Soniox — turns voice notes into text. The recording and its text are deleted from Soniox right after; if that ever fails, Soniox deletes them by itself after 30 days.',
           "The business's calendar service (for example Google Calendar) — for businesses that keep their appointments in an online calendar, each booking (name, service, date, time, phone number and answers to the business's questions) is written into that business's own calendar.",
+          "OKAI's support requests (Google Sheets) — when a business that uses our bot writes to OKAI's line for help, a short summary of the request (date, the business's name or the phone number it wrote from, and what it asked for) is saved in OKAI's own Google Sheets file, so the request can be handled.",
         ],
         after: [
           "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers.",
@@ -137,7 +138,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 19 בדצמבר 2026',
+    updated: 'עדכון אחרון: 20 בדצמבר 2026',
     intro:
       'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
@@ -194,6 +195,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'Anthropic — מספקת את מודל ה-AI‏ (Claude) שקורא את השיחה ומנסח את תשובות העוזר.',
           'Soniox — ממירה הודעות קוליות לטקסט. ההקלטה והטקסט נמחקים מ-Soniox מיד אחר כך, ואם זה לא מצליח, Soniox מוחקת אותם בעצמה אחרי 30 יום.',
           'שירות היומן של העסק (למשל יומן Google) — בעסקים שמנהלים את התורים ביומן מקוון, כל תור (שם, שירות, תאריך, שעה, מספר טלפון והתשובות לשאלות של העסק) נרשם ביומן של העסק עצמו.',
+          'פניות תמיכה של OKAI ‏(Google Sheets) — כשעסק שמשתמש בבוט שלנו פונה לקו של OKAI לעזרה, סיכום קצר של הפנייה (תאריך, שם העסק או מספר הטלפון שממנו פנה, ומה התבקש) נשמר בקובץ Google Sheets של OKAI, כדי שאפשר יהיה לטפל בה.',
         ],
         after: [
           'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו.',
