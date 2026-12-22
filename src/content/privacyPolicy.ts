@@ -124,7 +124,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'This website',
         paras: [
-          "This site has no forms and does not ask you for any personal details. Its buttons open a WhatsApp chat with OKAI's own assistant, and this policy applies to that chat too. This site does not run analytics or advertising trackers.",
+          "This site has no forms and does not ask you for any personal details. Its buttons open a WhatsApp chat with OKAI's own assistant, and this policy applies to that chat too. We count visits to this site with Vercel Web Analytics: which page was opened, which site led to it, whether the WhatsApp button was tapped, an approximate area, and the type of device and browser. It uses no cookies, and the data does not identify you. This site runs no advertising trackers.",
         ],
       },
       {
@@ -241,7 +241,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'האתר הזה',
         paras: [
-          'באתר אין טפסים, והוא לא מבקש מכם שום פרט אישי. הכפתורים באתר פותחים שיחת וואטסאפ עם העוזר של OKAI, והמדיניות הזו חלה גם על השיחה הזו. האתר לא מפעיל כלי אנליטיקה או מעקב פרסומי.',
+          'באתר אין טפסים, והוא לא מבקש מכם שום פרט אישי. הכפתורים באתר פותחים שיחת וואטסאפ עם העוזר של OKAI, והמדיניות הזו חלה גם על השיחה הזו. אנחנו סופרים כניסות לאתר עם Vercel Web Analytics: איזה עמוד נפתח, מאיזה אתר הגיעו אליו, אם נלחץ כפתור הוואטסאפ, אזור משוער, וסוג המכשיר והדפדפן. אין בזה עוגיות, והנתונים לא מזהים אתכם. אין באתר מעקב פרסומי.',
         ],
       },
       {

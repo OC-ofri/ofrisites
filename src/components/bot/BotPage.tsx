@@ -26,9 +26,9 @@ function SectionTitle({ children }: { children: string }) {
  * the first message already typed. `data-hides-bar` tells the phone's gold
  * bar to step aside while this button is on screen.
  */
-function BotButton({ label, href }: { label: string; href: string }) {
+function BotButton({ label, href, place }: { label: string; href: string; place: string }) {
   return (
-    <a className={s.cta} href={href} target="_blank" rel="noopener" data-hides-bar>
+    <a className={s.cta} href={href} target="_blank" rel="noopener" data-hides-bar data-place={place}>
       <ChatIcon />
       <span>{label}</span>
     </a>
@@ -54,7 +54,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
             <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
             <p className={s.heroSub}>{t.sub}</p>
-            <BotButton label={t.cta} href={chatHref} />
+            <BotButton label={t.cta} href={chatHref} place="top" />
             <p className={s.ctaNote}>{t.ctaNote}</p>
           </div>
         </section>
@@ -89,7 +89,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
                 <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
               </div>
               <div className={s.demoCta}>
-                <BotButton label={t.cta} href={chatHref} />
+                <BotButton label={t.cta} href={chatHref} place="chat" />
               </div>
             </div>
           </div>
@@ -111,7 +111,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
       <div className={s.bottom}>
         <section className={s.bottomCta}>
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
-          <BotButton label={t.cta} href={chatHref} />
+          <BotButton label={t.cta} href={chatHref} place="end" />
         </section>
         <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
       </div>
