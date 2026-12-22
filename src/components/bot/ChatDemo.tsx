@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
 import ChatBubble from './ChatBubble';
-import { useChatScroll } from './useChatScroll';
 import s from './chat.module.css';
 
 /**
@@ -16,11 +15,9 @@ import s from './chat.module.css';
  *  - paused   stopped where it was;
  *  - done     the whole chat is shown, scrolled to its last message.
  *
- * Where the stylesheet pins the phone to the screen, the visitor's own scroll
- * plays the chat (useChatScroll) and there is no button. Elsewhere it plays on
- * a timer, in the phases above: it starts by itself the first time the phone
- * scrolls into view, unless the visitor asked their device for reduced motion,
- * and the gold button pauses, resumes and replays.
+ * It starts by itself the first time the phone scrolls into view, unless the
+ * visitor asked their device for reduced motion. The gold button pauses,
+ * resumes and replays.
  *
  * Screen readers get the whole chat as plain text, not the moving one.
  */
@@ -30,6 +27,9 @@ type Phase = 'poster' | 'playing' | 'paused' | 'done';
 const BOT_DELAY = 1100;
 /** How long the customer takes to answer. */
 const CUSTOMER_DELAY = 1300;
+/** A bot message longer than this many letters gets extra reading time, per letter. */
+const LONG_MESSAGE = 60;
+const READING_TIME = 15;
 /** A breath after the last message, before the replay button shows. */
 const END_DELAY = 900;
 
@@ -38,62 +38,67 @@ interface ChatDemoProps {
   labels: { play: string; pause: string; replay: string };
 }
 
+/** How long to wait before a line shows, given the line before it. */
+function delayBefore(next: ChatLine | undefined, previous: ChatLine | undefined): number {
+  if (!next) return END_DELAY;
+  if (next.from === 'bot') return BOT_DELAY;
+  return CUSTOMER_DELAY + Math.max(0, (previous?.text.length ?? 0) - LONG_MESSAGE) * READING_TIME;
+}
+
 export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [phase, setPhase] = useState<Phase>('poster');
-  const [played, setPlayed] = useState(0);
+  const [shown, setShown] = useState(0);
   /** Counts the plays, so every play starts with fresh bubbles. */
   const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const autoStarted = useRef(false);
 
-  const scrolled = useChatScroll(phoneRef, script);
-  const still = !scrolled && phase === 'poster';
-  const shown = scrolled ? scrolled.shown : played;
+  // The visitor's own first message is there from the start: they tapped Send.
+  const first = script[0]?.from === 'customer' ? 1 : 0;
 
-  const next: ChatLine | undefined = script[played];
+  const next: ChatLine | undefined = script[shown];
+  const delay = delayBefore(next, script[shown - 1]);
   // The bot's next line is already in the chat as typing dots. The dots stay
   // while the chat is paused.
-  const typing = scrolled ? scrolled.typing : phase !== 'poster' && next?.from === 'bot';
-  const visible = still ? script : script.slice(0, shown + (typing ? 1 : 0));
+  const typing = phase !== 'poster' && next?.from === 'bot';
+  const visible = phase === 'poster' ? script : script.slice(0, shown + (typing ? 1 : 0));
 
   // One step of the chat per timer.
   useEffect(() => {
     if (phase !== 'playing') return;
-    const delay = !next ? END_DELAY : next.from === 'bot' ? BOT_DELAY : CUSTOMER_DELAY;
     const id = window.setTimeout(() => {
-      if (next) setPlayed((n) => n + 1);
+      if (next) setShown((n) => n + 1);
       else setPhase('done');
     }, delay);
     return () => window.clearTimeout(id);
-  }, [phase, next]);
+  }, [phase, next, delay]);
 
   // Keep the newest message in view while the chat plays.
   useEffect(() => {
     const list = listRef.current;
-    if (!list || still) return;
+    if (!list || phase === 'poster') return;
     list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-  }, [still, shown, typing]);
+  }, [phase, shown, typing]);
 
-  // On a timer: start once, when most of the phone is on screen.
-  const byScroll = scrolled !== null;
+  // Start once, when most of the phone is on screen.
   useEffect(() => {
     const phone = phoneRef.current;
-    if (byScroll || !phone || typeof IntersectionObserver === 'undefined') return;
+    if (!phone || typeof IntersectionObserver === 'undefined') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || autoStarted.current) return;
         autoStarted.current = true;
         setRun((n) => n + 1);
-        setPlayed(0);
+        setShown(first);
         setPhase('playing');
       },
       { threshold: 0.6 },
     );
     observer.observe(phone);
     return () => observer.disconnect();
-  }, [byScroll]);
+  }, [first]);
 
   function onButton() {
     autoStarted.current = true;
@@ -103,7 +108,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       setPhase('playing');
     } else {
       setRun((n) => n + 1);
-      setPlayed(0);
+      setShown(first);
       setPhase('playing');
     }
   }
@@ -121,7 +126,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
           </div>
           <div className={`${s.list} ${phase === 'paused' ? s.held : ''}`} ref={listRef} aria-hidden="true" tabIndex={-1}>
             {visible.map((line, i) => (
-              <ChatBubble key={`${run}-${i}`} line={line} typing={typing && i === shown} animate={!still} />
+              <ChatBubble key={`${run}-${i}`} line={line} typing={typing && i === shown} animate={phase !== 'poster'} />
             ))}
           </div>
           <div className={s.forReaders}>
