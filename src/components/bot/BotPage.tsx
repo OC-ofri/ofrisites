@@ -79,16 +79,18 @@ export default function BotPage({ lang }: { lang: BotLang }) {
         </section>
 
         <section className={s.demoBand}>
-          <div className={`${s.wrap} ${s.demo}`}>
-            <div className={`${s.demoText} ${s.titleBlock}`}>
-              <h2 className={s.title}>{t.demoTitle}</h2>
-              <p className={s.demoSub}>{t.demoSub}</p>
-            </div>
-            <div className={s.demoPhone}>
-              <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
-            </div>
-            <div className={s.demoCta}>
-              <BotButton label={t.cta} href={chatHref} />
+          <div className={s.demoTrack}>
+            <div className={`${s.wrap} ${s.demo}`}>
+              <div className={`${s.demoText} ${s.titleBlock}`}>
+                <h2 className={s.title}>{t.demoTitle}</h2>
+                <p className={s.demoSub}>{t.demoSub}</p>
+              </div>
+              <div className={s.demoPhone}>
+                <ChatDemo script={chatScript} labels={{ play: t.demoPlay, pause: t.demoPause, replay: t.demoReplay }} />
+              </div>
+              <div className={s.demoCta}>
+                <BotButton label={t.cta} href={chatHref} />
+              </div>
             </div>
           </div>
         </section>

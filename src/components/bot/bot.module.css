@@ -486,6 +486,40 @@
   }
 }
 
+/*
+ * The chat follows the page's scroll (useChatScroll.ts). The track is longer
+ * than what is pinned in it by about two screens, and that length plays the
+ * chat. (587px is the phone at its full height.)
+ * A short screen, or a visitor who asked for reduced motion, gets the plain
+ * section and a chat that plays by its button.
+ */
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 861px) {
+  .demoTrack {
+    height: calc(100svh + min(200svh, 1600px));
+  }
+
+  .demo {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-block: 24px;
+  }
+
+  .demoPhone {
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 860px) {
+  .demoPhone {
+    height: calc(587px + min(200svh, 1500px));
+  }
+
+  .demoCta {
+    margin-top: 40px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cta {
     transition: none;
