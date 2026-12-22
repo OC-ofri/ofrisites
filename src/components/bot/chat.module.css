@@ -216,6 +216,16 @@
   transition-timing-function: ease-out;
 }
 
+/* The whole chat as plain text, for screen readers only. */
+.forReaders {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: pre-line;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .grow,
   .words,

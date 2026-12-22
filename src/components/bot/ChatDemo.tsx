@@ -18,6 +18,8 @@ import s from './chat.module.css';
  * It starts by itself the first time the phone scrolls into view, unless the
  * visitor asked their device for reduced motion. The gold button pauses,
  * resumes and replays.
+ *
+ * Screen readers get the whole chat as plain text, not the moving one.
  */
 type Phase = 'poster' | 'playing' | 'paused' | 'done';
 
@@ -25,12 +27,22 @@ type Phase = 'poster' | 'playing' | 'paused' | 'done';
 const BOT_DELAY = 1100;
 /** How long the customer takes to answer. */
 const CUSTOMER_DELAY = 1300;
+/** A bot message longer than this many letters gets extra reading time, per letter. */
+const LONG_MESSAGE = 60;
+const READING_TIME = 15;
 /** A breath after the last message, before the replay button shows. */
 const END_DELAY = 900;
 
 interface ChatDemoProps {
   script: ChatLine[];
   labels: { play: string; pause: string; replay: string };
+}
+
+/** How long to wait before a line shows, given the line before it. */
+function delayBefore(next: ChatLine | undefined, previous: ChatLine | undefined): number {
+  if (!next) return END_DELAY;
+  if (next.from === 'bot') return BOT_DELAY;
+  return CUSTOMER_DELAY + Math.max(0, (previous?.text.length ?? 0) - LONG_MESSAGE) * READING_TIME;
 }
 
 export default function ChatDemo({ script, labels }: ChatDemoProps) {
@@ -42,7 +54,11 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const autoStarted = useRef(false);
 
+  // The visitor's own first message is there from the start: they tapped Send.
+  const first = script[0]?.from === 'customer' ? 1 : 0;
+
   const next: ChatLine | undefined = script[shown];
+  const delay = delayBefore(next, script[shown - 1]);
   // The bot's next line is already in the chat as typing dots. The dots stay
   // while the chat is paused.
   const typing = phase !== 'poster' && next?.from === 'bot';
@@ -51,13 +67,12 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   // One step of the chat per timer.
   useEffect(() => {
     if (phase !== 'playing') return;
-    const delay = !next ? END_DELAY : next.from === 'bot' ? BOT_DELAY : CUSTOMER_DELAY;
     const id = window.setTimeout(() => {
       if (next) setShown((n) => n + 1);
       else setPhase('done');
     }, delay);
     return () => window.clearTimeout(id);
-  }, [phase, next]);
+  }, [phase, next, delay]);
 
   // Keep the newest message in view while the chat plays.
   useEffect(() => {
@@ -76,14 +91,14 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
         if (!entry.isIntersecting || autoStarted.current) return;
         autoStarted.current = true;
         setRun((n) => n + 1);
-        setShown(0);
+        setShown(first);
         setPhase('playing');
       },
       { threshold: 0.6 },
     );
     observer.observe(phone);
     return () => observer.disconnect();
-  }, []);
+  }, [first]);
 
   function onButton() {
     autoStarted.current = true;
@@ -93,7 +108,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       setPhase('playing');
     } else {
       setRun((n) => n + 1);
-      setShown(0);
+      setShown(first);
       setPhase('playing');
     }
   }
@@ -109,9 +124,14 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
             <span className={s.avatar} dir="ltr" aria-hidden="true">OKAI</span>
             <span className={s.chatName} dir="ltr">OKAI</span>
           </div>
-          <div className={`${s.list} ${phase === 'paused' ? s.held : ''}`} ref={listRef}>
+          <div className={`${s.list} ${phase === 'paused' ? s.held : ''}`} ref={listRef} aria-hidden="true" tabIndex={-1}>
             {visible.map((line, i) => (
               <ChatBubble key={`${run}-${i}`} line={line} typing={typing && i === shown} animate={phase !== 'poster'} />
+            ))}
+          </div>
+          <div className={s.forReaders}>
+            {script.map((line, i) => (
+              <p key={i}>{line.text}</p>
             ))}
           </div>
         </div>

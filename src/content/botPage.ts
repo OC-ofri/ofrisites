@@ -53,15 +53,21 @@ export interface BotPageContent {
   privacy: string;
 }
 
+/** The message already typed for a visitor of the Hebrew page when WhatsApp opens. */
+const FIRST_MESSAGE_HE = 'היי, הגעתי מהאתר ואשמח לשמוע על הבוט.';
+
 /**
- * The chat inside the phone. The bot's lines are the OKAI bot's real lines
- * (its profile in the root bot); the customer's answers are examples. The
- * bot speaks Hebrew, so this chat is the same in both languages. The real
- * chat also confirms the phone number before the last line; that step is
- * left out so no phone number appears on the site.
+ * The chat inside the phone: what really happens after a tap on the page's
+ * gold button. It opens with the typed message and the OKAI bot's own answer
+ * to it; every bot line is copied from the bot's live settings (read on
+ * 22 Dec 2026). The customer's answers are examples. The bot speaks Hebrew,
+ * so this chat is the same in both languages. The real chat also shows a
+ * privacy line at the start and confirms the phone number near the end; both
+ * are left out here, so no phone number appears on the site.
  */
 export const chatScript: ChatLine[] = [
-  { from: 'bot', text: 'היי, אני העוזר האישי של עופרי מ-OKAI. אני בוט, ואני קובע איתו שיחות היכרות.\nאיך קוראים לך?' },
+  { from: 'customer', text: FIRST_MESSAGE_HE },
+  { from: 'bot', text: 'היי כיף שהגעת מהאתר!\nאני הבוט של OKAI ואני קובע שיחת היכרות עם עופרי.\nזאת גם הזדמנות טובה בשבילך לראות איך הבוט עובד כלפי לקוחות.\nאיך קוראים לך?' },
   { from: 'customer', text: 'דני' },
   { from: 'bot', text: 'מה תחום העסק, ובאיזה יישוב?' },
   { from: 'customer', text: 'מספרה, באשדוד' },
@@ -86,7 +92,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
     sub: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     cta: 'נסו את הבוט בוואטסאפ',
     ctaNote: 'עונה מיד, גם עכשיו.',
-    firstMessage: 'היי, הגעתי מהאתר ואשמח לשמוע על הבוט.',
+    firstMessage: FIRST_MESSAGE_HE,
     benefitsTitle: 'מה מקבלים עם הבוט של OKAI בוואטסאפ',
     benefits: [
       { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.' },
