@@ -73,7 +73,7 @@ export const chatScript: ChatLine[] = [
   { from: 'customer', text: 'מספרה, באשדוד' },
   { from: 'bot', text: 'איך הלקוחות קובעים תור היום?' },
   { from: 'customer', text: 'בטלפון בעיקר' },
-  { from: 'bot', text: 'באיזה יום נוח לך לשיחה עם עופרי?' },
+  { from: 'bot', text: 'באיזה יום נוח לך שיחה עם עופרי?' },
   { from: 'customer', text: 'מחר' },
   { from: 'bot', text: 'באיזו שעה?' },
   { from: 'customer', text: '10:00' },
