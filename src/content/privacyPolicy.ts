@@ -99,7 +99,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'How long we keep data',
         paras: [
-          'We keep conversation and appointment data while the business you booked with uses our service, so its bookings and customer history stay available to it.',
+          'Chats are deleted 90 days after the last message. An appointment is deleted 12 months after its date. Your name and phone number are deleted 12 months after your last message or appointment. If you ask for deletion, the data is deleted within 30 days.',
           'When a business stops using the service, or when we receive a valid deletion request, we delete the related personal data.',
         ],
       },
@@ -217,7 +217,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'כמה זמן אנחנו שומרים את המידע',
         paras: [
-          'אנחנו שומרים את נתוני השיחות והתורים כל עוד העסק שקבעתם אצלו משתמש בשירות שלנו, כדי שההזמנות והיסטוריית הלקוחות שלו יישארו זמינות לו.',
+          'שיחות נמחקות 90 יום אחרי ההודעה האחרונה. תור נמחק 12 חודשים אחרי המועד שלו. שם ומספר טלפון נמחקים 12 חודשים אחרי הפנייה או התור האחרונים. אם ביקשתם מחיקה, המידע נמחק תוך 30 יום.',
           'כשעסק מפסיק להשתמש בשירות, או כשמתקבלת בקשת מחיקה תקינה, אנחנו מוחקים את המידע האישי הקשור.',
         ],
       },
