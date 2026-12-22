@@ -56,7 +56,7 @@
  * the padding keeps the newest message above the fade.
  */
 .list {
-  height: var(--chat-window, 432px);
+  height: 432px;
   padding-bottom: 28px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -224,34 +224,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: pre-line;
-}
-
-/*
- * The chat follows the page's scroll: the phone stays on the screen while the
- * page moves past it, so it needs no button. The track that gives it room to
- * stay is in bot.module.css, under the same conditions.
- */
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px) {
-  .playButton {
-    display: none;
-  }
-}
-
-/* One column: the phone alone is pinned, above the gold bar at the bottom. */
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (max-width: 860px) {
-  .phoneWrap {
-    --chat-window: min(432px, calc(100svh - 258px));
-
-    position: sticky;
-    top: max(14px, calc((100svh - 671px) / 2));
-  }
-}
-
-/* Two columns: the words and the phone are pinned together (bot.module.css). */
-@media (prefers-reduced-motion: no-preference) and (min-height: 560px) and (min-width: 861px) {
-  .phoneWrap {
-    --chat-window: min(432px, calc(100svh - 204px));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
