@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 20, 2026',
+    updated: 'Last updated: December 22, 2026',
     intro:
       'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -50,6 +50,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           "WhatsApp profile details, such as your profile name, can arrive with a message's technical data. We do not store them.",
         ],
         after: [
+          'Giving these details is your choice; no law requires it. Without a name, a phone number and a time, the bot cannot book for you, and you can always contact the business directly.',
           "From each client business we also process business account details: the business's WhatsApp Business account information, phone numbers and the settings needed to connect and run its assistant.",
         ],
       },
@@ -124,7 +125,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'This website',
         paras: [
-          "This site has no forms and does not ask you for any personal details. Its buttons open a WhatsApp chat with OKAI's own assistant, and this policy applies to that chat too. This site does not run analytics or advertising trackers.",
+          "This site has no forms and does not ask you for any personal details. Its buttons open a WhatsApp chat with OKAI's own assistant, and this policy applies to that chat too. We count visits to this site with Vercel Web Analytics: which page was opened, which site led to it, whether the WhatsApp button was tapped, an approximate area, and the type of device and browser. It uses no cookies, and the data does not identify you. This site runs no advertising trackers.",
         ],
       },
       {
@@ -138,7 +139,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 20 בדצמבר 2026',
+    updated: 'עדכון אחרון: 22 בדצמבר 2026',
     intro:
       'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
@@ -167,6 +168,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'פרטי פרופיל וואטסאפ, כמו שם הפרופיל, יכולים להגיע עם המידע הטכני של הודעה. אנחנו לא שומרים אותם.',
         ],
         after: [
+          'מסירת הפרטים היא מרצון, ואין חובה חוקית למסור אותם. בלי שם, מספר טלפון ומועד אי אפשר לקבוע דרך הבוט, ואפשר תמיד לפנות לעסק ישירות.',
           'מכל עסק לקוח אנחנו מעבדים גם פרטי חשבון עסקי: פרטי חשבון הוואטסאפ העסקי שלו, מספרי טלפון וההגדרות שנדרשות כדי לחבר ולהפעיל את העוזר שלו.',
         ],
       },
@@ -241,7 +243,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
       {
         heading: 'האתר הזה',
         paras: [
-          'באתר אין טפסים, והוא לא מבקש מכם שום פרט אישי. הכפתורים באתר פותחים שיחת וואטסאפ עם העוזר של OKAI, והמדיניות הזו חלה גם על השיחה הזו. האתר לא מפעיל כלי אנליטיקה או מעקב פרסומי.',
+          'באתר אין טפסים, והוא לא מבקש מכם שום פרט אישי. הכפתורים באתר פותחים שיחת וואטסאפ עם העוזר של OKAI, והמדיניות הזו חלה גם על השיחה הזו. אנחנו סופרים כניסות לאתר עם Vercel Web Analytics: איזה עמוד נפתח, מאיזה אתר הגיעו אליו, אם נלחץ כפתור הוואטסאפ, אזור משוער, וסוג המכשיר והדפדפן. אין בזה עוגיות, והנתונים לא מזהים אתכם. אין באתר מעקב פרסומי.',
         ],
       },
       {

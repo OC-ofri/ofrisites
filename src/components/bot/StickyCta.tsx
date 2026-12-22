@@ -47,7 +47,7 @@ export default function StickyCta({ label, href }: { label: string; href: string
 
   return (
     <div className={`${s.bar} ${shown ? s.shown : ''}`}>
-      <a className={s.button} href={href} target="_blank" rel="noopener">
+      <a className={s.button} href={href} target="_blank" rel="noopener" data-place="bar">
         <ChatIcon size={20} />
         <span>{label}</span>
       </a>
