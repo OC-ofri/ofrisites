@@ -31,6 +31,7 @@ export default function Clip({ name, className = '', first = false }: { name: Cl
 
     const { ended, leave } = join({
       element: box,
+      early: loopFrom !== undefined,
       play: () => {
         video.currentTime = loopFrom ?? 0;
         return video.play();

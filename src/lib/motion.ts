@@ -3,9 +3,12 @@
  * one does. The chat inside the phone takes its turn here too.
  *
  *  - A clip waits for its turn as a still picture that already says everything.
- *  - When it is on screen and no other clip is playing, it plays once, from its
- *    start, and rests again on its still picture. Then the next one on screen
- *    gets its turn, from the top of the page down.
+ *  - When almost all of it is on screen and no other clip is playing, it plays
+ *    once, from its start, and rests again on its still picture. So nobody
+ *    scrolls into the middle of a story. Then the next one on screen gets its
+ *    turn, from the top of the page down.
+ *  - A clip that is partly gone gives its turn to one that is all there: the
+ *    visitor moved on.
  *  - The clock beside the headline goes round until it leaves the screen.
  *  - A clip that left the screen may play again the next time it is seen.
  *  - What the visitor starts by hand (the chat has a button) takes the turn at
@@ -19,6 +22,8 @@
 
 export interface Performer {
   element: HTMLElement;
+  /** It has no beginning to miss, so it may start with half of it on screen. */
+  early?: boolean;
   /** Take the turn. Rejects when there is nothing to play, or it is not allowed. */
   play: () => Promise<void>;
   hold: () => void;
@@ -30,16 +35,22 @@ export interface Performer {
 
 interface Entry {
   performer: Performer;
+  /** Enough of it shows to start it. */
+  ready: boolean;
+  /** Enough of it shows to let it go on. */
   onScreen: boolean;
   played: boolean;
+  /** The visitor started it, so no other clip takes its turn. */
+  byHand: boolean;
 }
 
 /**
- * How much of a clip must be on screen before it may play. A clip taller than
- * the screen (the tall film on a phone held sideways) needs to fill this much
- * of the screen instead.
+ * How much of a clip must be on screen for it to start, and to go on. A clip
+ * taller than the screen (the tall film on a phone held sideways) needs to
+ * fill this much of the screen instead.
  */
-const ENOUGH = 0.5;
+const TO_START = 0.85;
+const TO_GO_ON = 0.5;
 const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
 
 const entries = new Map<HTMLElement, Entry>();
@@ -70,11 +81,14 @@ function follow(entry: Entry, start: Promise<void>) {
 }
 
 function playNext() {
-  if (held || current) return;
-  const waiting = [...entries.values()].filter((e) => e.onScreen && !e.played);
+  if (held) return;
+  if (current && (current.ready || current.byHand)) return;
+  const waiting = [...entries.values()].filter((e) => e !== current && e.ready && !e.played);
   if (!waiting.length) return;
+  current?.performer.rest();
   const top = (e: Entry) => e.performer.element.getBoundingClientRect().top;
   const next = waiting.reduce((a, b) => (top(b) < top(a) ? b : a));
+  next.byHand = false;
   current = next;
   follow(next, next.performer.play());
 }
@@ -93,7 +107,9 @@ function onIntersect(changes: IntersectionObserverEntry[]) {
     if (!entry) continue;
     const most = Math.min(change.boundingClientRect.height, change.rootBounds?.height ?? window.innerHeight);
     const wasOnScreen = entry.onScreen;
-    entry.onScreen = change.isIntersecting && change.intersectionRect.height >= most * ENOUGH;
+    const shown = change.isIntersecting ? change.intersectionRect.height / most : 0;
+    entry.onScreen = shown >= TO_GO_ON;
+    entry.ready = shown >= (entry.performer.early ? TO_GO_ON : TO_START);
     if (!change.isIntersecting) entry.played = false;
     // Started by hand while less than enough of it showed, it goes on until it is gone.
     const left = wasOnScreen ? !entry.onScreen : !change.isIntersecting;
@@ -120,7 +136,7 @@ export interface Turn {
 
 /** Adds a clip. */
 export function join(performer: Performer): Turn {
-  const entry: Entry = { performer, onScreen: false, played: false };
+  const entry: Entry = { performer, ready: false, onScreen: false, played: false, byHand: false };
   if (!observer) {
     observer = new IntersectionObserver(onIntersect, { threshold: STEPS });
     document.addEventListener('visibilitychange', onVisible);
@@ -131,6 +147,7 @@ export function join(performer: Performer): Turn {
     ended: () => finish(entry),
     take: () => {
       if (current !== entry) current?.performer.rest();
+      entry.byHand = true;
       current = entry;
     },
     leave: () => {

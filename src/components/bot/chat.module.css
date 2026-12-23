@@ -74,6 +74,15 @@
   display: none;
 }
 
+/* Set by useChatScroll.ts on touch screens. */
+.list[data-touch] {
+  overflow-y: hidden;
+}
+
+.list[data-touch] > * {
+  pointer-events: none;
+}
+
 .bubble {
   flex: none;
   margin: 0;

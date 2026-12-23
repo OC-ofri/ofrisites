@@ -56,7 +56,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const isMovedByHand = useChatScroll(listRef);
+  const follow = useChatScroll(listRef);
   /** Whether the chat started by itself, and whether it still may. */
   const started = useRef(false);
   const mayStart = useRef(true);
@@ -88,13 +88,10 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     return () => window.clearTimeout(id);
   }, [phase, next, delay]);
 
-  // Keep the newest message in view while the chat plays, but never pull the
-  // chat out of the visitor's hand.
+  // Keep the newest message in view while the chat plays.
   useEffect(() => {
-    const list = listRef.current;
-    if (!list || phase === 'poster' || isMovedByHand()) return;
-    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-  }, [phase, shown, typing, isMovedByHand]);
+    if (phase !== 'poster') follow();
+  }, [phase, shown, typing, follow]);
 
   // Take turns with the page's clips.
   useEffect(() => {
