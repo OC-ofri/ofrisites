@@ -30,7 +30,9 @@ export const CLIPS = {
   clock: { ...clip('clock', 840, 840), loopFrom: 13.27 },
   order: clip('order', 1080, 1350),
   quiet: clip('quiet', 1080, 1080),
+  /** How to start, on a wide screen and on a phone. */
   steps: clip('steps', 1600, 900),
+  stepsTall: clip('steps-tall', 1080, 1540),
   /** The story of one message, on a wide screen and on a phone. */
   film: clip('film', 1920, 1080),
   filmTall: clip('night', 900, 1600),

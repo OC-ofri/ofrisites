@@ -446,6 +446,35 @@
   line-height: 1;
 }
 
+.section:has(> .unseen) {
+  position: relative;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* On a phone the clip runs from edge to edge, so its words stand under the
+   words of the sections above and are as large as they can be. */
+.section > .stepsTall {
+  --fade-x: 0%;
+  --fade-y: 3%;
+  width: auto;
+  margin-inline: -24px;
+}
+
+@media (min-width: 529px) {
+  .section > .stepsTall {
+    --fade-x: 6%;
+    width: 480px;
+    margin-inline: auto;
+  }
+}
+
 /* ── The story of one message, before the last button ────────────────────── */
 
 .film {
@@ -547,18 +576,6 @@
 @media (min-width: 861px) {
   .onNarrow {
     display: none;
-  }
-
-  .section:has(> .unseenOnWide) {
-    position: relative;
-  }
-
-  .unseenOnWide {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 

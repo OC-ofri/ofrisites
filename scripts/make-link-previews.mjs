@@ -27,7 +27,7 @@ for (const [lang, path] of Object.entries(PAGES)) {
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate((gold) => {
     const headline = document.querySelector('h1').textContent;
-    const sub = document.querySelector('h1 ~ p').textContent;
+    const sub = document.querySelector('h1 ~ div p').textContent;
     const rtl = document.documentElement.dir === 'rtl';
     const card = document.createElement('div');
     card.dir = rtl ? 'rtl' : 'ltr';

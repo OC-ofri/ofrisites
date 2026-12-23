@@ -8,6 +8,8 @@
  *    gets its turn, from the top of the page down.
  *  - The clock beside the headline goes round until it leaves the screen.
  *  - A clip that left the screen may play again the next time it is seen.
+ *  - What the visitor starts by hand (the chat has a button) takes the turn at
+ *    once; a clip it cut short plays again after it.
  *  - The pause button at the top of the page holds everything, the lights
  *    behind the headline included.
  *
@@ -90,9 +92,12 @@ function onIntersect(changes: IntersectionObserverEntry[]) {
     const entry = entries.get(change.target as HTMLElement);
     if (!entry) continue;
     const most = Math.min(change.boundingClientRect.height, change.rootBounds?.height ?? window.innerHeight);
+    const wasOnScreen = entry.onScreen;
     entry.onScreen = change.isIntersecting && change.intersectionRect.height >= most * ENOUGH;
     if (!change.isIntersecting) entry.played = false;
-    if (!entry.onScreen && current === entry) {
+    // Started by hand while less than enough of it showed, it goes on until it is gone.
+    const left = wasOnScreen ? !entry.onScreen : !change.isIntersecting;
+    if (left && current === entry) {
       entry.performer.rest();
       current = null;
     }
@@ -105,8 +110,16 @@ function onVisible() {
   if (document.visibilityState === 'visible' && current && !held) follow(current, current.performer.resume());
 }
 
-/** Adds a clip. Returns what the clip calls when it ends, and how to leave. */
-export function join(performer: Performer): { ended: () => void; leave: () => void } {
+export interface Turn {
+  /** The clip ended, or the visitor stopped it: the next one plays. */
+  ended: () => void;
+  /** The visitor started it by hand: it is the one that moves now. */
+  take: () => void;
+  leave: () => void;
+}
+
+/** Adds a clip. */
+export function join(performer: Performer): Turn {
   const entry: Entry = { performer, onScreen: false, played: false };
   if (!observer) {
     observer = new IntersectionObserver(onIntersect, { threshold: STEPS });
@@ -116,6 +129,10 @@ export function join(performer: Performer): { ended: () => void; leave: () => vo
   observer.observe(performer.element);
   return {
     ended: () => finish(entry),
+    take: () => {
+      if (current !== entry) current?.performer.rest();
+      current = entry;
+    },
     leave: () => {
       observer?.unobserve(performer.element);
       entries.delete(performer.element);

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
-import { join, motionWelcome } from '@/lib/motion';
+import { join, motionWelcome, type Turn } from '@/lib/motion';
 import ChatBubble from './ChatBubble';
 import s from './chat.module.css';
 
@@ -58,8 +58,8 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   /** Whether the chat started by itself, and whether it still may. */
   const started = useRef(false);
   const mayStart = useRef(true);
-  /** Hands the page's turn to the next clip. */
-  const giveTurn = useRef<(() => void) | null>(null);
+  /** The chat's place among the page's clips. */
+  const turn = useRef<Turn | null>(null);
 
   // The visitor's own first message is there from the start: they tapped Send.
   const first = script[0]?.from === 'customer' ? 1 : 0;
@@ -81,7 +81,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       }
       setPhase('done');
       mayStart.current = false;
-      giveTurn.current?.();
+      turn.current?.ended();
     }, delay);
     return () => window.clearTimeout(id);
   }, [phase, next, delay]);
@@ -108,26 +108,30 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       setPhase('playing');
       return Promise.resolve();
     };
-    const { ended, leave } = join({ element: phone, play: go, hold: stop, resume: go, rest: stop });
-    giveTurn.current = ended;
+    const place = join({ element: phone, play: go, hold: stop, resume: go, rest: stop });
+    turn.current = place;
     return () => {
-      giveTurn.current = null;
-      leave();
+      turn.current = null;
+      place.leave();
     };
   }, [first]);
 
   function onButton() {
-    mayStart.current = false;
-    giveTurn.current?.();
     if (phase === 'playing') {
+      // Stopped by hand, it goes on only by hand.
+      mayStart.current = false;
       setPhase('paused');
-    } else if (phase === 'paused') {
-      setPhase('playing');
-    } else {
+      turn.current?.ended();
+      return;
+    }
+    if (phase !== 'paused') {
+      started.current = true;
       setRun((n) => n + 1);
       setShown(first);
-      setPhase('playing');
     }
+    mayStart.current = true;
+    setPhase('playing');
+    turn.current?.take();
   }
 
   const label = phase === 'playing' ? labels.pause : phase === 'done' ? labels.replay : labels.play;

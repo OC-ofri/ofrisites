@@ -87,9 +87,9 @@ export default function BotPage({ lang }: { lang: BotLang }) {
         </section>
 
         <section className={`${s.wrap} ${s.section}`}>
-          {/* On a wide screen the clip says the title and the steps, so the
-              written ones stay for screen readers only. */}
-          <div className={`${s.stepsText} ${t.clips ? s.unseenOnWide : ''}`}>
+          {/* The clip says the title and the steps, so the written ones stay
+              for screen readers only. */}
+          <div className={`${s.stepsText} ${t.clips ? s.unseen : ''}`}>
             <SectionTitle>{t.stepsTitle}</SectionTitle>
             <ol className={s.steps}>
               {t.steps.map((step, i) => (
@@ -100,7 +100,12 @@ export default function BotPage({ lang }: { lang: BotLang }) {
               ))}
             </ol>
           </div>
-          {t.clips && <Clip name="steps" className={s.onWide} />}
+          {t.clips && (
+            <>
+              <Clip name="steps" className={s.onWide} />
+              <Clip name="stepsTall" className={`${s.stepsTall} ${s.onNarrow}`} />
+            </>
+          )}
         </section>
 
         {t.clips && (

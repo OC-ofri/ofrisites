@@ -55,11 +55,13 @@
  * edge fades out, so a message cut by the window does not end in a hard line;
  * the padding keeps the newest message above the fade.
  */
+/* The visitor can scroll the chat. At its end the same movement goes on to the
+   page, so on a small screen the phone never traps the finger: no
+   overscroll-behavior here. */
 .list {
   height: 432px;
   padding-bottom: 28px;
   overflow-y: auto;
-  overscroll-behavior: contain;
   scrollbar-width: none;
   display: flex;
   flex-direction: column;

@@ -41,11 +41,17 @@ export default function Lights({ labels }: { labels: { play: string; pause: stri
     });
     observer.observe(video);
     const stopListening = onMotionChange(update);
+    // A browser may stop a film while the visitor is in another tab or app.
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') update();
+    };
+    document.addEventListener('visibilitychange', onVisible);
 
     return () => {
       video.removeEventListener('playing', onPlaying);
       observer.disconnect();
       stopListening();
+      document.removeEventListener('visibilitychange', onVisible);
       video.pause();
     };
   }, []);
