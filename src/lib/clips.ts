@@ -27,7 +27,7 @@ const clip = (name: string, width: number, height: number): ClipFile => ({
 
 export const CLIPS = {
   /** The day's clock beside the headline. No words, so it serves both languages. */
-  clock: { ...clip('clock', 840, 840), loopFrom: 11.43 },
+  clock: { ...clip('clock', 840, 840), loopFrom: 13.27 },
   order: clip('order', 1080, 1350),
   quiet: clip('quiet', 1080, 1080),
   steps: clip('steps', 1600, 900),
