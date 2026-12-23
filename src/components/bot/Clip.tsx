@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CLIPS, type ClipName } from '@/lib/clips';
-import { join, motionAllowed } from '@/lib/motion';
+import { join, filmsWelcome } from '@/lib/motion';
 import s from './clip.module.css';
 
 /** How far below the screen a clip starts to load. */
@@ -24,7 +24,7 @@ export default function Clip({ name, className = '' }: { name: ClipName; classNa
   useEffect(() => {
     const box = boxRef.current;
     const video = videoRef.current;
-    if (!box || !video || !motionAllowed()) return;
+    if (!box || !video || !filmsWelcome()) return;
 
     const { ended, leave } = join({
       element: box,
@@ -33,7 +33,7 @@ export default function Clip({ name, className = '' }: { name: ClipName; classNa
         return video.play();
       },
       hold: () => video.pause(),
-      resume: () => void video.play().catch(() => ended()),
+      resume: () => video.play(),
       rest: () => {
         video.pause();
         setPlaying(false);
@@ -42,6 +42,7 @@ export default function Clip({ name, className = '' }: { name: ClipName; classNa
     const onPlaying = () => setPlaying(true);
     video.addEventListener('playing', onPlaying);
     video.addEventListener('ended', ended);
+    video.addEventListener('error', ended);
 
     const loader = new IntersectionObserver(
       ([entry]) => {
@@ -58,6 +59,7 @@ export default function Clip({ name, className = '' }: { name: ClipName; classNa
       loader.disconnect();
       video.removeEventListener('playing', onPlaying);
       video.removeEventListener('ended', ended);
+      video.removeEventListener('error', ended);
       video.pause();
     };
   }, []);

@@ -1,6 +1,6 @@
 /**
  * The page's conductor: it decides which clip moves, so that never more than
- * one does.
+ * one does. The chat inside the phone takes its turn here too.
  *
  *  - A clip waits for its turn as a still picture that already says everything.
  *  - When it is on screen and no other clip is playing, it plays once, from its
@@ -10,16 +10,17 @@
  *  - The pause button at the top of the page holds everything, the lights
  *    behind the headline included.
  *
- * With reduced motion, or when the visitor asked their browser to save data,
- * nothing registers here and the page stays with its still pictures.
+ * With reduced motion nothing registers here and the page stays with its still
+ * pictures. When the visitor asked their browser to save data, no film loads.
  */
 
 export interface Performer {
   element: HTMLElement;
-  /** Start from the beginning. Rejects when the browser does not allow it. */
+  /** Take the turn. Rejects when there is nothing to play, or it is not allowed. */
   play: () => Promise<void>;
   hold: () => void;
-  resume: () => void;
+  /** Go on from where it was held. */
+  resume: () => Promise<void>;
   /** Stop, and show the still picture. */
   rest: () => void;
 }
@@ -30,21 +31,39 @@ interface Entry {
   played: boolean;
 }
 
-/** How much of a clip must be on screen before it may play. */
+/**
+ * How much of a clip must be on screen before it may play. A clip taller than
+ * the screen (the tall film on a phone held sideways) needs to fill this much
+ * of the screen instead.
+ */
 const ENOUGH = 0.5;
+const STEPS = Array.from({ length: 21 }, (_, i) => i / 20);
 
 const entries = new Map<HTMLElement, Entry>();
 const listeners = new Set<() => void>();
 let current: Entry | null = null;
 let held = false;
+let moved = false;
 let observer: IntersectionObserver | null = null;
 
-/** Whether this visitor's device is one that should show motion at all. */
-export function motionAllowed(): boolean {
-  if (typeof IntersectionObserver === 'undefined') return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+/** Whether this visitor's device should show motion at all. */
+export function motionWelcome(): boolean {
+  return typeof IntersectionObserver !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/** Whether it should also load films for it. */
+export function filmsWelcome(): boolean {
   const { connection } = navigator as Navigator & { connection?: { saveData?: boolean } };
-  return !connection?.saveData;
+  return motionWelcome() && !connection?.saveData;
+}
+
+/** Follows a start: one that is refused gives the turn to the next clip. */
+function follow(entry: Entry, start: Promise<void>) {
+  start.then(noteMotion, (reason: unknown) => {
+    // Only cut short, by the pause button or by scrolling on.
+    if (reason instanceof DOMException && reason.name === 'AbortError') return;
+    if (current === entry) finish(entry);
+  });
 }
 
 function playNext() {
@@ -54,13 +73,7 @@ function playNext() {
   const top = (e: Entry) => e.performer.element.getBoundingClientRect().top;
   const next = waiting.reduce((a, b) => (top(b) < top(a) ? b : a));
   current = next;
-  next.performer.play().catch(() => {
-    // The visitor scrolled on, or pressed pause, before it could start: its
-    // turn comes again. Anything else means the browser does not allow it.
-    if (current !== next) return;
-    if (held) current = null;
-    else finish(next);
-  });
+  follow(next, next.performer.play());
 }
 
 /** A clip's turn is over: it rests, and the next one plays. */
@@ -75,7 +88,8 @@ function onIntersect(changes: IntersectionObserverEntry[]) {
   for (const change of changes) {
     const entry = entries.get(change.target as HTMLElement);
     if (!entry) continue;
-    entry.onScreen = change.isIntersecting && change.intersectionRatio >= ENOUGH;
+    const most = Math.min(change.boundingClientRect.height, change.rootBounds?.height ?? window.innerHeight);
+    entry.onScreen = change.isIntersecting && change.intersectionRect.height >= most * ENOUGH;
     if (!change.isIntersecting) entry.played = false;
     if (!entry.onScreen && current === entry) {
       entry.performer.rest();
@@ -85,10 +99,18 @@ function onIntersect(changes: IntersectionObserverEntry[]) {
   playNext();
 }
 
+/** Back from another tab or app: a clip the browser stopped meanwhile goes on. */
+function onVisible() {
+  if (document.visibilityState === 'visible' && current && !held) follow(current, current.performer.resume());
+}
+
 /** Adds a clip. Returns what the clip calls when it ends, and how to leave. */
 export function join(performer: Performer): { ended: () => void; leave: () => void } {
   const entry: Entry = { performer, onScreen: false, played: false };
-  observer ??= new IntersectionObserver(onIntersect, { threshold: [0, ENOUGH] });
+  if (!observer) {
+    observer = new IntersectionObserver(onIntersect, { threshold: STEPS });
+    document.addEventListener('visibilitychange', onVisible);
+  }
   entries.set(performer.element, entry);
   observer.observe(performer.element);
   return {
@@ -107,17 +129,29 @@ export function isHeld(): boolean {
   return held;
 }
 
+/** Whether anything has moved on this page yet, so there is something to hold. */
+export function hasMoved(): boolean {
+  return moved;
+}
+
+export function noteMotion() {
+  if (moved) return;
+  moved = true;
+  listeners.forEach((listener) => listener());
+}
+
 export function setHeld(value: boolean) {
   held = value;
   if (current) {
     if (held) current.performer.hold();
-    else current.performer.resume();
+    else follow(current, current.performer.resume());
   }
   listeners.forEach((listener) => listener());
   playNext();
 }
 
-export function onHeldChange(listener: () => void): () => void {
+/** Calls back when either of the two above changes. */
+export function onMotionChange(listener: () => void): () => void {
   listeners.add(listener);
   return () => {
     listeners.delete(listener);
