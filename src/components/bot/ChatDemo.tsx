@@ -99,7 +99,6 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     if (!phone || !motionWelcome()) return;
     const stop = () => setPhase((now) => (now === 'playing' ? 'paused' : now));
     const go = () => {
-      if (!mayStart.current) return Promise.reject(new Error('The chat already played'));
       if (!started.current) {
         started.current = true;
         setRun((n) => n + 1);
@@ -108,7 +107,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       setPhase('playing');
       return Promise.resolve();
     };
-    const place = join({ element: phone, play: go, hold: stop, resume: go, rest: stop });
+    const place = join({ element: phone, mayPlay: () => mayStart.current, play: go, hold: stop, resume: go, rest: stop });
     turn.current = place;
     return () => {
       turn.current = null;

@@ -24,6 +24,8 @@ export interface Performer {
   element: HTMLElement;
   /** It has no beginning to miss, so it may start with half of it on screen. */
   early?: boolean;
+  /** Asked before its turn. Without it the clip may always play. */
+  mayPlay?: () => boolean;
   /** Take the turn. Rejects when there is nothing to play, or it is not allowed. */
   play: () => Promise<void>;
   hold: () => void;
@@ -83,7 +85,7 @@ function follow(entry: Entry, start: Promise<void>) {
 function playNext() {
   if (held) return;
   if (current && (current.ready || current.byHand)) return;
-  const waiting = [...entries.values()].filter((e) => e !== current && e.ready && !e.played);
+  const waiting = [...entries.values()].filter((e) => e !== current && e.ready && !e.played && (e.performer.mayPlay?.() ?? true));
   if (!waiting.length) return;
   current?.performer.rest();
   const top = (e: Entry) => e.performer.element.getBoundingClientRect().top;
