@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
 import { join, motionWelcome, type Turn } from '@/lib/motion';
 import ChatBubble from './ChatBubble';
+import { useChatScroll } from './useChatScroll';
 import s from './chat.module.css';
 
 /**
@@ -55,6 +56,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const isMovedByHand = useChatScroll(listRef);
   /** Whether the chat started by itself, and whether it still may. */
   const started = useRef(false);
   const mayStart = useRef(true);
@@ -86,12 +88,13 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     return () => window.clearTimeout(id);
   }, [phase, next, delay]);
 
-  // Keep the newest message in view while the chat plays.
+  // Keep the newest message in view while the chat plays, but never pull the
+  // chat out of the visitor's hand.
   useEffect(() => {
     const list = listRef.current;
-    if (!list || phase === 'poster') return;
+    if (!list || phase === 'poster' || isMovedByHand()) return;
     list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-  }, [phase, shown, typing]);
+  }, [phase, shown, typing, isMovedByHand]);
 
   // Take turns with the page's clips.
   useEffect(() => {
