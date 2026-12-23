@@ -57,7 +57,7 @@
  */
 /* The visitor can scroll the chat. At its end the same movement goes on to the
    page, so on a small screen the phone never traps the finger: no
-   overscroll-behavior here. */
+   overscroll-behavior here, and useChatScroll.ts moves it on touch screens. */
 .list {
   height: 432px;
   padding-bottom: 28px;
@@ -72,6 +72,15 @@
 
 .list::-webkit-scrollbar {
   display: none;
+}
+
+/* Set by useChatScroll.ts on touch screens. */
+.list[data-touch] {
+  overflow-y: hidden;
+}
+
+.list[data-touch] > * {
+  pointer-events: none;
 }
 
 .bubble {

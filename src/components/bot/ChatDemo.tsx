@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
 import { join, motionWelcome, type Turn } from '@/lib/motion';
 import ChatBubble from './ChatBubble';
+import { useChatScroll } from './useChatScroll';
 import s from './chat.module.css';
 
 /**
@@ -55,6 +56,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const follow = useChatScroll(listRef);
   /** Whether the chat started by itself, and whether it still may. */
   const started = useRef(false);
   const mayStart = useRef(true);
@@ -88,10 +90,8 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
 
   // Keep the newest message in view while the chat plays.
   useEffect(() => {
-    const list = listRef.current;
-    if (!list || phase === 'poster') return;
-    list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
-  }, [phase, shown, typing]);
+    if (phase !== 'poster') follow();
+  }, [phase, shown, typing, follow]);
 
   // Take turns with the page's clips.
   useEffect(() => {
@@ -99,7 +99,6 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     if (!phone || !motionWelcome()) return;
     const stop = () => setPhase((now) => (now === 'playing' ? 'paused' : now));
     const go = () => {
-      if (!mayStart.current) return Promise.reject(new Error('The chat already played'));
       if (!started.current) {
         started.current = true;
         setRun((n) => n + 1);
@@ -108,7 +107,7 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
       setPhase('playing');
       return Promise.resolve();
     };
-    const place = join({ element: phone, play: go, hold: stop, resume: go, rest: stop });
+    const place = join({ element: phone, mayPlay: () => mayStart.current, play: go, hold: stop, resume: go, rest: stop });
     turn.current = place;
     return () => {
       turn.current = null;
