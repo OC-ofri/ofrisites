@@ -183,17 +183,6 @@
   max-width: 1072px;
 }
 
-/* The soft line above the headline. It sits a little closer to the headline
-   than the column's gap. */
-.eyebrow {
-  margin: 0 0 -6px;
-  font-size: clamp(17px, 1.6vw, 21px);
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--bot-soft);
-  text-wrap: balance;
-}
-
 .headline {
   margin: 0;
   font-family: var(--bot-display-font);
@@ -243,7 +232,7 @@
  */
 @media (min-width: 861px) {
   .hero {
-    padding-block: 32px 104px;
+    padding-block: 60px 104px;
   }
 
   .heroInner {
@@ -254,7 +243,6 @@
     text-align: start;
   }
 
-  .eyebrow,
   .headline {
     grid-column: 1 / -1;
   }

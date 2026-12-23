@@ -2,10 +2,9 @@
  * Every word of the OKAI bot page, in Hebrew and in English.
  *
  * The Hebrew lines were approved by Ofri on 17 Dec 2026 and go on the page
- * word for word: a change to one of them needs his ok again. The line above
- * the headline, the note under the first button and the typed WhatsApp
- * message are his picks of 18 Dec 2026. The English lines are their
- * translation.
+ * word for word: a change to one of them needs his ok again. The note under
+ * the first button and the typed WhatsApp message are his picks of 18 Dec
+ * 2026. The English lines are their translation.
  */
 
 import type { ClipName } from '@/lib/clips';
@@ -34,8 +33,6 @@ export interface BotPageContent {
   slogan: string;
   /** The link to the page's other language. */
   otherLang: { label: string; href: string; lang: BotLang };
-  /** The soft line above the headline: it names the pain. */
-  eyebrow: string;
   headline: string;
   sub: string;
   cta: string;
@@ -93,7 +90,6 @@ export const botPage: Record<BotLang, BotPageContent> = {
     metaDescription: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     slogan: 'העסק שלך, חכם יותר',
     otherLang: { label: 'English', href: '/en', lang: 'en' },
-    eyebrow: 'הגיעה הודעה בעשר בלילה. מי עונה?',
     headline: 'אף הודעה לא מחכה.',
     sub: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     cta: 'נסו את הבוט בוואטסאפ',
@@ -129,7 +125,6 @@ export const botPage: Record<BotLang, BotPageContent> = {
     metaDescription: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     slogan: 'Your business, smarter',
     otherLang: { label: 'עברית', href: '/', lang: 'he' },
-    eyebrow: 'A message comes in at ten at night. Who answers?',
     headline: 'No message waits.',
     sub: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     cta: 'Try the bot on WhatsApp',

@@ -54,7 +54,6 @@ export default function BotPage({ lang }: { lang: BotLang }) {
 
         <section className={s.hero}>
           <div className={s.heroInner}>
-            <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
             <div className={s.heroText}>
               <p className={s.heroSub}>{t.sub}</p>
