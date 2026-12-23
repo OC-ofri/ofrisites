@@ -167,8 +167,8 @@
   text-align: center;
 }
 
-/* "No customer waits." is about 22% wider than the Hebrew line at the same size
-   (8.7 times the font size). On the English page the column takes the header's
+/* The English headline is wider than the Hebrew line at the same size (about
+   8 times the font size). On the English page the column takes the header's
    full width and the headline stops at 122px, so it stays on one line and
    inside the page's edges. */
 :global(html[lang='en']) .heroInner {
