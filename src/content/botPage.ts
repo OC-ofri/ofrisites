@@ -8,12 +8,16 @@
  * translation.
  */
 
+import type { ClipName } from '@/lib/clips';
+
 export type BotLang = 'he' | 'en';
 
 /** One "what you get" line: a gold lead phrase and the rest of the sentence. */
 export interface Benefit {
   lead: string;
   rest: string;
+  /** The motion clip that says this line. The clips speak Hebrew. */
+  clip?: ClipName;
 }
 
 /** One bubble of the chat shown inside the phone. */
@@ -49,6 +53,8 @@ export interface BotPageContent {
   demoReplay: string;
   stepsTitle: string;
   steps: string[];
+  /** Whether the steps and the story of one message also play as clips. */
+  clips: boolean;
   bottomLine: string;
   privacy: string;
 }
@@ -95,10 +101,10 @@ export const botPage: Record<BotLang, BotPageContent> = {
     firstMessage: FIRST_MESSAGE_HE,
     benefitsTitle: 'מה מקבלים עם הבוט של OKAI בוואטסאפ',
     benefits: [
-      { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.' },
-      { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.' },
+      { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.', clip: 'hours' },
+      { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.', clip: 'order' },
       { lead: 'ביטול או שינוי תור', rest: ' באותה שיחה, בלי טלפונים.' },
-      { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.' },
+      { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.', clip: 'quiet' },
       { lead: 'הכול כלול:', rest: ' הודעות הוואטסאפ, שינויים בהגדרות ומענה אישי תוך יום עסקים.' },
       { lead: 'בלי התחייבות:', rest: ' מפסיקים בהודעת וואטסאפ אחת.' },
     ],
@@ -113,6 +119,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'מספרים לי על העסק: שעות, שירותים, ואיך קובעים אצלכם תורים היום.',
       'הבוט שלכם מתחיל לענות ללקוחות.',
     ],
+    clips: true,
     bottomLine: 'רוצים לראות איך זה עובד? כתבו לבוט.',
     privacy: 'מדיניות פרטיות',
   },
@@ -148,6 +155,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'Tell me about the business: hours, services, and how appointments are booked with you today.',
       'Your bot starts answering customers.',
     ],
+    clips: false,
     bottomLine: 'Want to see how it works? Write to the bot.',
     privacy: 'Privacy policy',
   },

@@ -87,9 +87,17 @@
 /* ── Top: header and headline, over the logo's navy glow ─────────────────── */
 
 .top {
+  position: relative;
   background:
     linear-gradient(180deg, rgba(11, 12, 17, 0) 58%, var(--bot-ground) 100%),
     radial-gradient(110% 100% at 0% 78%, var(--bot-navy) 0%, rgba(31, 44, 102, 0.4) 34%, rgba(11, 12, 17, 0) 68%);
+}
+
+/* The words stand over the lights (Lights.tsx). */
+.top > header,
+.top > section {
+  position: relative;
+  z-index: 1;
 }
 
 .header {
@@ -243,6 +251,47 @@
   border-top: 1px solid var(--bot-line);
 }
 
+/*
+ * The lines that a clip says. Two columns: the second starts lower, so the
+ * clips never stand in a row, and it ends with the written lines.
+ */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 88px;
+}
+
+.showcaseColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+.showcaseColumn + .showcaseColumn {
+  padding-top: 112px;
+  gap: 48px;
+}
+
+.benefitsAside {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Words for screen readers, where a clip shows them to the eye. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.shown {
+  position: relative;
+}
+
 /* A checkmark in the logo's royal blue, level with the first line of text. */
 .benefitCheck {
   flex: none;
@@ -348,6 +397,12 @@
 
 /* ── How to start ────────────────────────────────────────────────────────── */
 
+.stepsText {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
@@ -371,6 +426,33 @@
   font-size: 68px;
   font-weight: 900;
   line-height: 1;
+}
+
+/* ── The story of one message, before the last button ────────────────────── */
+
+.film {
+  padding-block: 24px 0;
+}
+
+.filmWide {
+  --fade-x: 4%;
+  --fade-y: 11%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* On a phone the tall film fills the width, so its sides need no fade. */
+.filmTall {
+  --fade-x: 0%;
+  --fade-y: 14%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (min-width: 481px) {
+  .filmTall {
+    --fade-x: 6%;
+  }
 }
 
 /* ── Bottom: the last call to the bot, over the glow again ───────────────── */
@@ -444,8 +526,56 @@
   text-decoration: none;
 }
 
+@media (min-width: 861px) {
+  .onNarrow {
+    display: none;
+  }
+
+  .section:has(> .unseenOnWide) {
+    position: relative;
+  }
+
+  .unseenOnWide {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
 /* One column: the words, the phone, then the gold button under the phone. */
 @media (max-width: 860px) {
+  .onWide {
+    display: none;
+  }
+
+  /* The clips in the order of the list, then the written lines. */
+  .showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .showcaseColumn {
+    display: contents;
+  }
+
+  .shown {
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .showcaseColumn:first-child > :last-child {
+    order: 1;
+  }
+
+  .benefitsAside {
+    order: 2;
+    width: 100%;
+  }
+
   .demo {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;
