@@ -111,7 +111,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
           <BotButton label={t.cta} href={chatHref} place="end" />
         </section>
-        <SiteFooter lang={lang} privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
+        <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
       </div>
 
       <StickyCta label={t.cta} href={chatHref} />

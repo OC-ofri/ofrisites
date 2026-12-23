@@ -31,7 +31,7 @@ export default function GlobalNotFound() {
               <a className={s.cta} href={HOME_PATH.he}>{notFoundPage.back}</a>
             </main>
           </div>
-          <SiteFooter lang="he" privacy={{ label: t.privacy, href: POLICY_PATH.he }} />
+          <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH.he }} />
         </div>
       </body>
     </html>

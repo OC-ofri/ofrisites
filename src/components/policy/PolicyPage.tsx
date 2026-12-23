@@ -81,7 +81,7 @@ export default function PolicyPage({ lang }: { lang: BotLang }) {
         </div>
       </main>
 
-      <SiteFooter lang={lang} />
+      <SiteFooter />
     </div>
   );
 }
