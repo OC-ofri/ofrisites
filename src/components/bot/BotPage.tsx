@@ -56,9 +56,12 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <div className={s.heroInner}>
             <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
-            <p className={s.heroSub}>{t.sub}</p>
-            <BotButton label={t.cta} href={chatHref} place="top" />
-            <p className={s.ctaNote}>{t.ctaNote}</p>
+            <div className={s.heroText}>
+              <p className={s.heroSub}>{t.sub}</p>
+              <BotButton label={t.cta} href={chatHref} place="top" />
+              <p className={s.ctaNote}>{t.ctaNote}</p>
+            </div>
+            <Clip name="clock" className={s.heroClock} first />
           </div>
         </section>
       </div>

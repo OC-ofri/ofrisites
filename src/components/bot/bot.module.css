@@ -93,11 +93,11 @@
     radial-gradient(110% 100% at 0% 78%, var(--bot-navy) 0%, rgba(31, 44, 102, 0.4) 34%, rgba(11, 12, 17, 0) 68%);
 }
 
-/* The words stand over the lights (Lights.tsx). */
+/* The words stand over the lights (Lights.tsx). No z-index: the clock has to
+   mix with the lights under it. */
 .top > header,
 .top > section {
   position: relative;
-  z-index: 1;
 }
 
 .header {
@@ -225,6 +225,50 @@
   color: var(--bot-soft);
 }
 
+/* Everything under the headline: the promise and the button. */
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.heroClock {
+  max-width: 272px;
+}
+
+/*
+ * On a wide screen the headline spans the column, and under it the words and
+ * the button stand on one side and the clock on the other.
+ */
+@media (min-width: 861px) {
+  .hero {
+    padding-block: 32px 104px;
+  }
+
+  .heroInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 64px;
+    text-align: start;
+  }
+
+  .eyebrow,
+  .headline {
+    grid-column: 1 / -1;
+  }
+
+  .heroText {
+    align-items: flex-start;
+  }
+
+  .heroClock {
+    width: clamp(300px, 26vw, 372px);
+    max-width: none;
+  }
+}
+
 /* ── What you get ────────────────────────────────────────────────────────── */
 
 .section {
@@ -251,31 +295,21 @@
   border-top: 1px solid var(--bot-line);
 }
 
-/*
- * The lines that a clip says. Two columns: the second starts lower, so the
- * clips never stand in a row, and it ends with the written lines.
- */
+/* The lines that a clip says: two clips with room around them, the second one
+   lower, so they never stand in a row. */
 .showcase {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 88px;
+  column-gap: 144px;
+  padding-block: 24px 56px;
 }
 
-.showcaseColumn {
-  display: flex;
-  flex-direction: column;
-  gap: 72px;
+.shown {
+  position: relative;
 }
 
-.showcaseColumn + .showcaseColumn {
-  padding-top: 112px;
-  gap: 48px;
-}
-
-.benefitsAside {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.shown:nth-child(even) {
+  margin-top: 168px;
 }
 
 /* Words for screen readers, where a clip shows them to the eye. */
@@ -286,10 +320,6 @@
   margin: 0;
   overflow: hidden;
   clip-path: inset(50%);
-}
-
-.shown {
-  position: relative;
 }
 
 /* A checkmark in the logo's royal blue, level with the first line of text. */
@@ -550,30 +580,15 @@
     display: none;
   }
 
-  /* The clips in the order of the list, then the written lines. */
   .showcase {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 40px;
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    row-gap: 64px;
+    padding-block: 0 24px;
   }
 
-  .showcaseColumn {
-    display: contents;
-  }
-
-  .shown {
-    width: 100%;
-    max-width: 480px;
-  }
-
-  .showcaseColumn:first-child > :last-child {
-    order: 1;
-  }
-
-  .benefitsAside {
-    order: 2;
-    width: 100%;
+  .shown:nth-child(even) {
+    margin-top: 0;
   }
 
   .demo {

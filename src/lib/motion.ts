@@ -6,6 +6,7 @@
  *  - When it is on screen and no other clip is playing, it plays once, from its
  *    start, and rests again on its still picture. Then the next one on screen
  *    gets its turn, from the top of the page down.
+ *  - The clock beside the headline goes round until it leaves the screen.
  *  - A clip that left the screen may play again the next time it is seen.
  *  - The pause button at the top of the page holds everything, the lights
  *    behind the headline included.

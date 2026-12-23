@@ -14,6 +14,8 @@ export interface ClipFile {
   still: string;
   width: number;
   height: number;
+  /** A clip that goes round and round starts at the second its still picture shows. */
+  loopFrom?: number;
 }
 
 const clip = (name: string, width: number, height: number): ClipFile => ({
@@ -24,14 +26,15 @@ const clip = (name: string, width: number, height: number): ClipFile => ({
 });
 
 export const CLIPS = {
-  hours: clip('hours', 1080, 1080),
+  /** The day's clock beside the headline. No words, so it serves both languages. */
+  clock: { ...clip('clock', 840, 840), loopFrom: 11.43 },
   order: clip('order', 1080, 1350),
   quiet: clip('quiet', 1080, 1080),
   steps: clip('steps', 1600, 900),
   /** The story of one message, on a wide screen and on a phone. */
   film: clip('film', 1920, 1080),
   filmTall: clip('night', 900, 1600),
-} as const;
+} satisfies Record<string, ClipFile>;
 
 export type ClipName = keyof typeof CLIPS;
 

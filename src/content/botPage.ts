@@ -101,7 +101,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
     firstMessage: FIRST_MESSAGE_HE,
     benefitsTitle: 'מה מקבלים עם הבוט של OKAI בוואטסאפ',
     benefits: [
-      { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.', clip: 'hours' },
+      { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.' },
       { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.', clip: 'order' },
       { lead: 'ביטול או שינוי תור', rest: ' באותה שיחה, בלי טלפונים.' },
       { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.', clip: 'quiet' },
