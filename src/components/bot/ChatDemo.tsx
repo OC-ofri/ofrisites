@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ChatLine } from '@/content/botPage';
+import { join, motionWelcome, type Turn } from '@/lib/motion';
 import ChatBubble from './ChatBubble';
 import s from './chat.module.css';
 
@@ -15,9 +16,11 @@ import s from './chat.module.css';
  *  - paused   stopped where it was;
  *  - done     the whole chat is shown, scrolled to its last message.
  *
- * It starts by itself the first time the phone scrolls into view, unless the
- * visitor asked their device for reduced motion. The gold button pauses,
- * resumes and replays.
+ * It starts by itself when the phone scrolls into view and no clip of the page
+ * is moving (src/lib/motion.ts), unless the visitor asked their device for
+ * reduced motion. It waits while the phone is off the screen. The gold button
+ * pauses, resumes and replays; from its first press the chat is the visitor's
+ * and no longer starts by itself.
  *
  * Screen readers get the whole chat as plain text, not the moving one.
  */
@@ -52,7 +55,11 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   const [run, setRun] = useState(0);
   const phoneRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const autoStarted = useRef(false);
+  /** Whether the chat started by itself, and whether it still may. */
+  const started = useRef(false);
+  const mayStart = useRef(true);
+  /** The chat's place among the page's clips. */
+  const turn = useRef<Turn | null>(null);
 
   // The visitor's own first message is there from the start: they tapped Send.
   const first = script[0]?.from === 'customer' ? 1 : 0;
@@ -68,8 +75,13 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
   useEffect(() => {
     if (phase !== 'playing') return;
     const id = window.setTimeout(() => {
-      if (next) setShown((n) => n + 1);
-      else setPhase('done');
+      if (next) {
+        setShown((n) => n + 1);
+        return;
+      }
+      setPhase('done');
+      mayStart.current = false;
+      turn.current?.ended();
     }, delay);
     return () => window.clearTimeout(id);
   }, [phase, next, delay]);
@@ -81,36 +93,45 @@ export default function ChatDemo({ script, labels }: ChatDemoProps) {
     list.scrollTo({ top: list.scrollHeight, behavior: 'smooth' });
   }, [phase, shown, typing]);
 
-  // Start once, when most of the phone is on screen.
+  // Take turns with the page's clips.
   useEffect(() => {
     const phone = phoneRef.current;
-    if (!phone || typeof IntersectionObserver === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || autoStarted.current) return;
-        autoStarted.current = true;
+    if (!phone || !motionWelcome()) return;
+    const stop = () => setPhase((now) => (now === 'playing' ? 'paused' : now));
+    const go = () => {
+      if (!mayStart.current) return Promise.reject(new Error('The chat already played'));
+      if (!started.current) {
+        started.current = true;
         setRun((n) => n + 1);
         setShown(first);
-        setPhase('playing');
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(phone);
-    return () => observer.disconnect();
+      }
+      setPhase('playing');
+      return Promise.resolve();
+    };
+    const place = join({ element: phone, play: go, hold: stop, resume: go, rest: stop });
+    turn.current = place;
+    return () => {
+      turn.current = null;
+      place.leave();
+    };
   }, [first]);
 
   function onButton() {
-    autoStarted.current = true;
     if (phase === 'playing') {
+      // Stopped by hand, it goes on only by hand.
+      mayStart.current = false;
       setPhase('paused');
-    } else if (phase === 'paused') {
-      setPhase('playing');
-    } else {
+      turn.current?.ended();
+      return;
+    }
+    if (phase !== 'paused') {
+      started.current = true;
       setRun((n) => n + 1);
       setShown(first);
-      setPhase('playing');
     }
+    mayStart.current = true;
+    setPhase('playing');
+    turn.current?.take();
   }
 
   const label = phase === 'playing' ? labels.pause : phase === 'done' ? labels.replay : labels.play;

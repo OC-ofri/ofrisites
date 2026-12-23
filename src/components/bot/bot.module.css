@@ -87,9 +87,17 @@
 /* ── Top: header and headline, over the logo's navy glow ─────────────────── */
 
 .top {
+  position: relative;
   background:
     linear-gradient(180deg, rgba(11, 12, 17, 0) 58%, var(--bot-ground) 100%),
     radial-gradient(110% 100% at 0% 78%, var(--bot-navy) 0%, rgba(31, 44, 102, 0.4) 34%, rgba(11, 12, 17, 0) 68%);
+}
+
+/* The words stand over the lights (Lights.tsx). No z-index: the clock has to
+   mix with the lights under it. */
+.top > header,
+.top > section {
+  position: relative;
 }
 
 .header {
@@ -167,23 +175,12 @@
   text-align: center;
 }
 
-/* "No customer waits." is about 22% wider than the Hebrew line at the same size
-   (8.7 times the font size). On the English page the column takes the header's
+/* The English headline is wider than the Hebrew line at the same size (about
+   8 times the font size). On the English page the column takes the header's
    full width and the headline stops at 122px, so it stays on one line and
    inside the page's edges. */
 :global(html[lang='en']) .heroInner {
   max-width: 1072px;
-}
-
-/* The soft line above the headline. It sits a little closer to the headline
-   than the column's gap. */
-.eyebrow {
-  margin: 0 0 -6px;
-  font-size: clamp(17px, 1.6vw, 21px);
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--bot-soft);
-  text-wrap: balance;
 }
 
 .headline {
@@ -217,6 +214,49 @@
   color: var(--bot-soft);
 }
 
+/* Everything under the headline: the promise and the button. */
+.heroText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.heroClock {
+  max-width: 272px;
+}
+
+/*
+ * On a wide screen the headline spans the column, and under it the words and
+ * the button stand on one side and the clock on the other.
+ */
+@media (min-width: 861px) {
+  .hero {
+    padding-block: 60px 104px;
+  }
+
+  .heroInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 64px;
+    text-align: start;
+  }
+
+  .headline {
+    grid-column: 1 / -1;
+  }
+
+  .heroText {
+    align-items: flex-start;
+  }
+
+  .heroClock {
+    width: clamp(300px, 26vw, 372px);
+    max-width: none;
+  }
+}
+
 /* ── What you get ────────────────────────────────────────────────────────── */
 
 .section {
@@ -241,6 +281,33 @@
   gap: 20px;
   padding-block: 30px;
   border-top: 1px solid var(--bot-line);
+}
+
+/* The lines that a clip says: two clips with room around them, the second one
+   lower, so they never stand in a row. */
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 144px;
+  padding-block: 24px 56px;
+}
+
+.shown {
+  position: relative;
+}
+
+.shown:nth-child(even) {
+  margin-top: 168px;
+}
+
+/* Words for screen readers, where a clip shows them to the eye. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* A checkmark in the logo's royal blue, level with the first line of text. */
@@ -348,6 +415,12 @@
 
 /* ── How to start ────────────────────────────────────────────────────────── */
 
+.stepsText {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+}
+
 .steps {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
@@ -371,6 +444,62 @@
   font-size: 68px;
   font-weight: 900;
   line-height: 1;
+}
+
+.section:has(> .unseen) {
+  position: relative;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* On a phone the clip runs from edge to edge, so its words stand under the
+   words of the sections above and are as large as they can be. */
+.section > .stepsTall {
+  --fade-x: 0%;
+  --fade-y: 3%;
+  width: auto;
+  margin-inline: -24px;
+}
+
+@media (min-width: 529px) {
+  .section > .stepsTall {
+    --fade-x: 6%;
+    width: 480px;
+    margin-inline: auto;
+  }
+}
+
+/* ── The story of one message, before the last button ────────────────────── */
+
+.film {
+  padding-block: 24px 0;
+}
+
+.filmWide {
+  --fade-x: 4%;
+  --fade-y: 11%;
+  max-width: 1280px;
+  margin-inline: auto;
+}
+
+/* On a phone the tall film fills the width, so its sides need no fade. */
+.filmTall {
+  --fade-x: 0%;
+  --fade-y: 14%;
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+@media (min-width: 481px) {
+  .filmTall {
+    --fade-x: 6%;
+  }
 }
 
 /* ── Bottom: the last call to the bot, over the glow again ───────────────── */
@@ -444,8 +573,29 @@
   text-decoration: none;
 }
 
+@media (min-width: 861px) {
+  .onNarrow {
+    display: none;
+  }
+}
+
 /* One column: the words, the phone, then the gold button under the phone. */
 @media (max-width: 860px) {
+  .onWide {
+    display: none;
+  }
+
+  .showcase {
+    grid-template-columns: minmax(0, 480px);
+    justify-content: center;
+    row-gap: 64px;
+    padding-block: 0 24px;
+  }
+
+  .shown:nth-child(even) {
+    margin-top: 0;
+  }
+
   .demo {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto;

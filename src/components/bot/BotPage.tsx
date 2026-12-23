@@ -1,9 +1,11 @@
 import { botPage, chatScript, type BotLang } from '@/content/botPage';
 import { whatsappUrl } from '@/lib/contact';
 import { POLICY_PATH } from '@/lib/site';
+import Benefits from './Benefits';
 import ChatDemo from './ChatDemo';
 import ChatIcon from './ChatIcon';
-import RevealList from './RevealList';
+import Clip from './Clip';
+import Lights from './Lights';
 import SiteFooter from './SiteFooter';
 import SiteHeader from './SiteHeader';
 import StickyCta from './StickyCta';
@@ -37,8 +39,8 @@ function BotButton({ label, href, place }: { label: string; href: string; place:
 
 /**
  * The whole OKAI bot page in one language. It is rendered on the server;
- * the chat inside the phone, the checkmarks' drawing and the phone's gold
- * bar run in the browser.
+ * the clips, the chat inside the phone, the checkmarks' drawing and the
+ * phone's gold bar run in the browser.
  */
 export default function BotPage({ lang }: { lang: BotLang }) {
   const t = botPage[lang];
@@ -47,15 +49,18 @@ export default function BotPage({ lang }: { lang: BotLang }) {
   return (
     <div className={s.page}>
       <div className={s.top}>
+        <Lights labels={{ play: t.demoPlay, pause: t.demoPause }} />
         <SiteHeader slogan={t.slogan} otherLang={t.otherLang} />
 
         <section className={s.hero}>
           <div className={s.heroInner}>
-            <p className={s.eyebrow}>{t.eyebrow}</p>
             <h1 className={`${s.headline} ${s.goldText}`}>{t.headline}</h1>
-            <p className={s.heroSub}>{t.sub}</p>
-            <BotButton label={t.cta} href={chatHref} place="top" />
-            <p className={s.ctaNote}>{t.ctaNote}</p>
+            <div className={s.heroText}>
+              <p className={s.heroSub}>{t.sub}</p>
+              <BotButton label={t.cta} href={chatHref} place="top" />
+              <p className={s.ctaNote}>{t.ctaNote}</p>
+            </div>
+            <Clip name="clock" className={s.heroClock} first />
           </div>
         </section>
       </div>
@@ -63,19 +68,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
       <main>
         <section className={`${s.wrap} ${s.section}`}>
           <SectionTitle>{t.benefitsTitle}</SectionTitle>
-          <RevealList className={s.benefits}>
-            {t.benefits.map((b) => (
-              <li key={b.lead} className={s.benefit}>
-                <svg className={s.benefitCheck} aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M4.5 12.5l5 5 10-10.5" pathLength={1} />
-                </svg>
-                <p className={s.bodyText}>
-                  <strong className={s.lead}>{b.lead}</strong>
-                  {b.rest}
-                </p>
-              </li>
-            ))}
-          </RevealList>
+          <Benefits benefits={t.benefits} />
         </section>
 
         <section className={s.demoBand}>
@@ -94,16 +87,33 @@ export default function BotPage({ lang }: { lang: BotLang }) {
         </section>
 
         <section className={`${s.wrap} ${s.section}`}>
-          <SectionTitle>{t.stepsTitle}</SectionTitle>
-          <ol className={s.steps}>
-            {t.steps.map((step, i) => (
-              <li key={step} className={s.step}>
-                <span className={`${s.stepNo} ${s.goldText}`} dir="ltr" aria-hidden="true">{i + 1}</span>
-                <p className={s.bodyText}>{step}</p>
-              </li>
-            ))}
-          </ol>
+          {/* The clip says the title and the steps, so the written ones stay
+              for screen readers only. */}
+          <div className={`${s.stepsText} ${t.clips ? s.unseen : ''}`}>
+            <SectionTitle>{t.stepsTitle}</SectionTitle>
+            <ol className={s.steps}>
+              {t.steps.map((step, i) => (
+                <li key={step} className={s.step}>
+                  <span className={`${s.stepNo} ${s.goldText}`} dir="ltr" aria-hidden="true">{i + 1}</span>
+                  <p className={s.bodyText}>{step}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          {t.clips && (
+            <>
+              <Clip name="steps" className={s.onWide} />
+              <Clip name="stepsTall" className={`${s.stepsTall} ${s.onNarrow}`} />
+            </>
+          )}
         </section>
+
+        {t.clips && (
+          <section className={s.film}>
+            <Clip name="film" className={`${s.filmWide} ${s.onWide}`} />
+            <Clip name="filmTall" className={`${s.filmTall} ${s.onNarrow}`} />
+          </section>
+        )}
       </main>
 
       <div className={s.bottom}>

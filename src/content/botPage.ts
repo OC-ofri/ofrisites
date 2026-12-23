@@ -2,11 +2,12 @@
  * Every word of the OKAI bot page, in Hebrew and in English.
  *
  * The Hebrew lines were approved by Ofri on 17 Dec 2026 and go on the page
- * word for word: a change to one of them needs his ok again. The line above
- * the headline, the note under the first button and the typed WhatsApp
- * message are his picks of 18 Dec 2026. The English lines are their
- * translation.
+ * word for word: a change to one of them needs his ok again. The note under
+ * the first button and the typed WhatsApp message are his picks of 18 Dec
+ * 2026. The English lines are their translation.
  */
+
+import type { ClipName } from '@/lib/clips';
 
 export type BotLang = 'he' | 'en';
 
@@ -14,6 +15,8 @@ export type BotLang = 'he' | 'en';
 export interface Benefit {
   lead: string;
   rest: string;
+  /** The motion clip that says this line. The clips speak Hebrew. */
+  clip?: ClipName;
 }
 
 /** One bubble of the chat shown inside the phone. */
@@ -30,8 +33,6 @@ export interface BotPageContent {
   slogan: string;
   /** The link to the page's other language. */
   otherLang: { label: string; href: string; lang: BotLang };
-  /** The soft line above the headline: it names the pain. */
-  eyebrow: string;
   headline: string;
   sub: string;
   cta: string;
@@ -49,6 +50,8 @@ export interface BotPageContent {
   demoReplay: string;
   stepsTitle: string;
   steps: string[];
+  /** Whether the steps and the story of one message also play as clips. */
+  clips: boolean;
   bottomLine: string;
   privacy: string;
 }
@@ -83,12 +86,11 @@ export const chatScript: ChatLine[] = [
 export const botPage: Record<BotLang, BotPageContent> = {
   he: {
     dir: 'rtl',
-    metaTitle: 'OKAI · אף לקוח לא מחכה.',
+    metaTitle: 'OKAI · אף הודעה לא מחכה.',
     metaDescription: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     slogan: 'העסק שלך, חכם יותר',
     otherLang: { label: 'English', href: '/en', lang: 'en' },
-    eyebrow: 'לקוח כתב לכם בעשר בלילה. מי ענה לו?',
-    headline: 'אף לקוח לא מחכה.',
+    headline: 'אף הודעה לא מחכה.',
     sub: 'בוט וואטסאפ שעונה ללקוחות שלכם מיד ומביא לכם את התורים מסודרים. בכל שעה.',
     cta: 'נסו את הבוט בוואטסאפ',
     ctaNote: 'עונה מיד, גם עכשיו.',
@@ -96,13 +98,13 @@ export const botPage: Record<BotLang, BotPageContent> = {
     benefitsTitle: 'מה מקבלים עם הבוט של OKAI בוואטסאפ',
     benefits: [
       { lead: 'מענה מיידי', rest: ' לכל הודעת וואטסאפ, בכל שעה.' },
-      { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.' },
+      { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.', clip: 'order' },
       { lead: 'ביטול או שינוי תור', rest: ' באותה שיחה, בלי טלפונים.' },
-      { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.' },
+      { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.', clip: 'quiet' },
       { lead: 'הכול כלול:', rest: ' הודעות הוואטסאפ, שינויים בהגדרות ומענה אישי תוך יום עסקים.' },
       { lead: 'בלי התחייבות:', rest: ' מפסיקים בהודעת וואטסאפ אחת.' },
     ],
-    demoTitle: 'ככה זה נראה אצל הלקוח',
+    demoTitle: 'ככה זה נראה אצל הלקוחות',
     demoSub: 'שיחה עם הבוט של OKAI, מההודעה הראשונה ועד שהמועד נקבע.',
     demoPlay: 'הפעלה',
     demoPause: 'השהיה',
@@ -113,17 +115,17 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'מספרים לי על העסק: שעות, שירותים, ואיך קובעים אצלכם תורים היום.',
       'הבוט שלכם מתחיל לענות ללקוחות.',
     ],
+    clips: true,
     bottomLine: 'רוצים לראות איך זה עובד? כתבו לבוט.',
     privacy: 'מדיניות פרטיות',
   },
   en: {
     dir: 'ltr',
-    metaTitle: 'OKAI · No customer waits.',
+    metaTitle: 'OKAI · No message waits.',
     metaDescription: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     slogan: 'Your business, smarter',
     otherLang: { label: 'עברית', href: '/', lang: 'he' },
-    eyebrow: 'A customer wrote to you at ten at night. Who answered?',
-    headline: 'No customer waits.',
+    headline: 'No message waits.',
     sub: 'A WhatsApp bot that answers your customers right away and brings you their appointments in order. At any hour.',
     cta: 'Try the bot on WhatsApp',
     ctaNote: 'Answers right away, even now.',
@@ -148,6 +150,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'Tell me about the business: hours, services, and how appointments are booked with you today.',
       'Your bot starts answering customers.',
     ],
+    clips: false,
     bottomLine: 'Want to see how it works? Write to the bot.',
     privacy: 'Privacy policy',
   },
