@@ -81,7 +81,7 @@ export default function PolicyPage({ lang }: { lang: BotLang }) {
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter lang={lang} here="privacy" />
     </div>
   );
 }

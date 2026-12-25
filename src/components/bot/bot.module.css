@@ -569,6 +569,12 @@
   padding-block: 12px;
 }
 
+/* The two legal links stay side by side when the email takes a line of its own. */
+.footerLegal {
+  display: flex;
+  gap: 24px;
+}
+
 .footerLinkPlain {
   text-decoration: none;
 }

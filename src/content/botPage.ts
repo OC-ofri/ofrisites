@@ -53,7 +53,9 @@ export interface BotPageContent {
   /** Whether the steps and the story of one message also play as clips. */
   clips: boolean;
   bottomLine: string;
+  /** The footer's links. */
   privacy: string;
+  accessibility: string;
 }
 
 /** The message already typed for a visitor of the Hebrew page when WhatsApp opens. */
@@ -118,6 +120,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
     clips: true,
     bottomLine: 'רוצים לראות איך זה עובד? כתבו לבוט.',
     privacy: 'מדיניות פרטיות',
+    accessibility: 'נגישות',
   },
   en: {
     dir: 'ltr',
@@ -153,6 +156,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
     clips: false,
     bottomLine: 'Want to see how it works? Write to the bot.',
     privacy: 'Privacy policy',
+    accessibility: 'Accessibility',
   },
 };
 

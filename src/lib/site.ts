@@ -16,3 +16,6 @@ export const HOME_PATH = { he: '/', en: '/en' } as const;
  * file with Meta: do not move or rename it.
  */
 export const POLICY_PATH = { en: '/privacy', he: '/privacy/he' } as const;
+
+/** Where each language's accessibility notice lives. */
+export const ACCESSIBILITY_PATH = { he: '/accessibility', en: '/en/accessibility' } as const;

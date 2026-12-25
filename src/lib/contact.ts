@@ -12,6 +12,9 @@ export const CONTACT_EMAIL = 'ofriko.business@gmail.com';
 /** OKAI's business WhatsApp line (055-294-5982), in international format. */
 export const WHATSAPP_NUMBER = '972552945982';
 
+/** The same line as people in Israel read and dial it. */
+export const WHATSAPP_NUMBER_LOCAL = '055-294-5982';
+
 /** Link that opens a WhatsApp chat with the OKAI line. */
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
