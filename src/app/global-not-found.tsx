@@ -5,7 +5,7 @@ import s from '@/components/bot/bot.module.css';
 import n from '@/components/bot/notFound.module.css';
 import { botPage, notFoundPage } from '@/content/botPage';
 import { fontVariables } from '@/lib/fonts';
-import { HOME_PATH, POLICY_PATH } from '@/lib/site';
+import { HOME_PATH } from '@/lib/site';
 import './bot.css';
 
 export const metadata: Metadata = {
@@ -31,7 +31,7 @@ export default function GlobalNotFound() {
               <a className={s.cta} href={HOME_PATH.he}>{notFoundPage.back}</a>
             </main>
           </div>
-          <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH.he }} />
+          <SiteFooter lang="he" />
         </div>
       </body>
     </html>

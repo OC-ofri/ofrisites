@@ -1,6 +1,5 @@
 import { botPage, chatScript, type BotLang } from '@/content/botPage';
 import { whatsappUrl } from '@/lib/contact';
-import { POLICY_PATH } from '@/lib/site';
 import Benefits from './Benefits';
 import ChatDemo from './ChatDemo';
 import ChatIcon from './ChatIcon';
@@ -121,7 +120,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
           <BotButton label={t.cta} href={chatHref} place="end" />
         </section>
-        <SiteFooter privacy={{ label: t.privacy, href: POLICY_PATH[lang] }} />
+        <SiteFooter lang={lang} />
       </div>
 
       <StickyCta label={t.cta} href={chatHref} />
