@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 22, 2026',
+    updated: 'Last updated: December 30, 2026',
     intro:
       'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -52,6 +52,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         after: [
           'Giving these details is your choice; no law requires it. Without a name, a phone number and a time, the bot cannot book for you, and you can always contact the business directly.',
           "From each client business we also process business account details: the business's WhatsApp Business account information, phone numbers and the settings needed to connect and run its assistant.",
+          "A business can give the bot a list of numbers it must not answer, for example friends and family. The list holds the phone number and, when known, the name the business gave and Meta's user ID. Messages from these numbers are not kept, except an answer to a time the business offered.",
         ],
       },
       {
@@ -100,6 +101,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         heading: 'How long we keep data',
         paras: [
           'Chats are deleted 90 days after the last message. An appointment is deleted 12 months after its date. Your name and phone number are deleted 12 months after your last message or appointment. If you ask for deletion, the data is deleted within 30 days.',
+          'A number on the list the bot does not answer is kept until the business takes it off, or until we receive a deletion request.',
           'When a business stops using the service, or when we receive a valid deletion request, we delete the related personal data.',
         ],
       },
@@ -139,7 +141,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 22 בדצמבר 2026',
+    updated: 'עדכון אחרון: 30 בדצמבר 2026',
     intro:
       'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
@@ -170,6 +172,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         after: [
           'מסירת הפרטים היא מרצון, ואין חובה חוקית למסור אותם. בלי שם, מספר טלפון ומועד אי אפשר לקבוע דרך הבוט, ואפשר תמיד לפנות לעסק ישירות.',
           'מכל עסק לקוח אנחנו מעבדים גם פרטי חשבון עסקי: פרטי חשבון הוואטסאפ העסקי שלו, מספרי טלפון וההגדרות שנדרשות כדי לחבר ולהפעיל את העוזר שלו.',
+          'עסק יכול לתת לבוט רשימה של מספרים שהבוט לא יענה להם, למשל של חברים ובני משפחה. ברשימה נשמרים מספר הטלפון, ואם ידועים, גם השם שהעסק מסר ומזהה המשתמש של Meta. הודעות מהמספרים האלה לא נשמרות, חוץ מתשובה למועד שהעסק הציע.',
         ],
       },
       {
@@ -218,6 +221,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
         heading: 'כמה זמן אנחנו שומרים את המידע',
         paras: [
           'שיחות נמחקות 90 יום אחרי ההודעה האחרונה. תור נמחק 12 חודשים אחרי המועד שלו. שם ומספר טלפון נמחקים 12 חודשים אחרי הפנייה או התור האחרונים. אם ביקשתם מחיקה, המידע נמחק תוך 30 יום.',
+          'מספר ברשימה שהבוט לא עונה לה נשמר עד שהעסק מסיר אותו, או עד שמתקבלת בקשת מחיקה.',
           'כשעסק מפסיק להשתמש בשירות, או כשמתקבלת בקשת מחיקה תקינה, אנחנו מוחקים את המידע האישי הקשור.',
         ],
       },
