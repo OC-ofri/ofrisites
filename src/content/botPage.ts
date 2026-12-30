@@ -19,6 +19,17 @@ export interface Benefit {
   clip?: ClipName;
 }
 
+/**
+ * A business that works with OKAI and agreed to be named (clause 10 of the
+ * client agreement: the name only, no logo). The name comes off within 7 days
+ * when the business asks or when its service ends. Who agreed, and when, is in
+ * the OKAI Clients sheet, never here.
+ */
+export interface Client {
+  name: string;
+  town: string;
+}
+
 /** One bubble of the chat shown inside the phone. */
 export interface ChatLine {
   from: 'bot' | 'customer';
@@ -52,6 +63,8 @@ export interface BotPageContent {
   steps: string[];
   /** Whether the steps and the story of one message also play as clips. */
   clips: boolean;
+  clientsTitle: string;
+  clients: Client[];
   bottomLine: string;
   /** The footer's links. */
   privacy: string;
@@ -103,7 +116,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       { lead: 'הלקוחות מבקשים תור בשיחה,', rest: ' והוא מגיע אליכם מסודר: שירות, יום ושעה.', clip: 'order' },
       { lead: 'ביטול או שינוי תור', rest: ' באותה שיחה, בלי טלפונים.' },
       { lead: 'שקט אחרי שעות העבודה:', rest: ' סיימתם לעבוד, הבוט ממשיך לענות ללקוחות, ואתם נחים.', clip: 'quiet' },
-      { lead: 'הכול כלול:', rest: ' הודעות הוואטסאפ, שינויים בהגדרות ומענה אישי תוך יום עסקים.' },
+      { lead: 'הכול כלול:', rest: ' שינויים בהגדרות ומענה אישי תוך יום עסקים.' },
       { lead: 'בלי התחייבות:', rest: ' מפסיקים בהודעת וואטסאפ אחת.' },
     ],
     demoTitle: 'ככה זה נראה אצל הלקוחות',
@@ -118,6 +131,8 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'הבוט שלכם מתחיל לענות ללקוחות.',
     ],
     clips: true,
+    clientsTitle: 'כבר עובדים עם OKAI',
+    clients: [{ name: 'מספרת אסף עטיה', town: 'קריית מלאכי' }],
     bottomLine: 'רוצים לראות איך זה עובד? כתבו לבוט.',
     privacy: 'מדיניות פרטיות',
     accessibility: 'נגישות',
@@ -139,7 +154,7 @@ export const botPage: Record<BotLang, BotPageContent> = {
       { lead: 'Customers ask for an appointment in the chat,', rest: ' and it reaches you in order: service, day and time.' },
       { lead: 'Cancel or change an appointment', rest: ' in the same chat, with no phone calls.' },
       { lead: 'Quiet after working hours:', rest: ' you finish work, the bot keeps answering customers, and you rest.' },
-      { lead: 'Everything included:', rest: ' the WhatsApp messages, changes to the settings and a personal answer within one business day.' },
+      { lead: 'Everything included:', rest: ' changes to the settings and a personal answer within one business day.' },
       { lead: 'No commitment:', rest: ' you stop with one WhatsApp message.' },
     ],
     demoTitle: 'This is what your customer sees',
@@ -154,6 +169,8 @@ export const botPage: Record<BotLang, BotPageContent> = {
       'Your bot starts answering customers.',
     ],
     clips: false,
+    clientsTitle: 'Already working with OKAI',
+    clients: [{ name: 'Asaf Atia barbershop', town: 'Kiryat Malachi' }],
     bottomLine: 'Want to see how it works? Write to the bot.',
     privacy: 'Privacy policy',
     accessibility: 'Accessibility',
