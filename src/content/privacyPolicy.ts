@@ -21,7 +21,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   en: {
     badge: 'Legal',
     title: 'Privacy Policy',
-    updated: 'Last updated: December 30, 2026',
+    updated: 'Last updated: December 31, 2026',
     intro:
       'OKAI builds WhatsApp booking assistants for small businesses. This page explains in plain language what personal data we handle, why, who receives it, and how you can ask us for a copy or for deletion.',
     sections: [
@@ -83,7 +83,8 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           "OKAI's support requests (Google Sheets) — when a business that uses our bot writes to OKAI's line for help, a short summary of the request (date, the business's name or the phone number it wrote from, and what it asked for) is saved in OKAI's own Google Sheets file, so the request can be handled.",
         ],
         after: [
-          "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers; OKAI's support-requests file is kept by Google (Google LLC, a United States company) in its own data centers.",
+          "If you book a call with OKAI through the bot, your name, phone number and what you told the bot about your business are also kept in OKAI's list of inquiries in Google Sheets, so we can call you. They are deleted 12 months after the last contact, or earlier if you ask.",
+          "Where the data is processed: our database is in Germany (Frankfurt); hosting, the AI model and voice-note transcription run in the United States; the business's calendar service keeps calendar data in its own data centers; OKAI's support-requests file and list of inquiries are kept by Google (Google LLC, a United States company) in its own data centers.",
           'Beyond these providers and the business you are messaging, we do not share personal data with anyone.',
         ],
       },
@@ -141,7 +142,7 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
   he: {
     badge: 'משפטי',
     title: 'מדיניות פרטיות',
-    updated: 'עדכון אחרון: 30 בדצמבר 2026',
+    updated: 'עדכון אחרון: 31 בדצמבר 2026',
     intro:
       'OKAI בונה עוזרי וואטסאפ לקביעת תורים לעסקים קטנים. העמוד הזה מסביר בשפה פשוטה איזה מידע אישי אנחנו מעבדים, למה, מי מקבל אותו, ואיך אפשר לבקש מאיתנו עותק שלו או את מחיקתו.',
     sections: [
@@ -203,7 +204,8 @@ export const policyContent: Record<'en' | 'he', PolicyContent> = {
           'פניות תמיכה של OKAI ‏(Google Sheets) — כשעסק שמשתמש בבוט שלנו פונה לקו של OKAI לעזרה, סיכום קצר של הפנייה (תאריך, שם העסק או מספר הטלפון שממנו פנה, ומה התבקש) נשמר בקובץ Google Sheets של OKAI, כדי שאפשר יהיה לטפל בה.',
         ],
         after: [
-          'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו; קובץ פניות התמיכה של OKAI נשמר אצל Google ‏(Google LLC, חברה מארצות הברית) במרכזי הנתונים שלה.',
+          'קבעתם שיחה עם OKAI דרך הבוט? השם, מספר הטלפון ומה שסיפרתם לבוט על העסק נשמרים גם ברשימת הפניות של OKAI ב-Google Sheets, כדי שנוכל לחזור אליכם. הם נמחקים 12 חודשים אחרי הקשר האחרון, או קודם אם תבקשו.',
+          'איפה המידע מעובד: מסד הנתונים שלנו נמצא בגרמניה (פרנקפורט); האירוח, מודל ה-AI והמרת ההודעות הקוליות פועלים בארצות הברית; שירות היומן של העסק שומר את נתוני היומן במרכזי הנתונים שלו; קובץ פניות התמיכה ורשימת הפניות של OKAI נשמרים אצל Google ‏(Google LLC, חברה מארצות הברית) במרכזי הנתונים שלה.',
           'מעבר לספקים האלה ולעסק שאתם מדברים איתו, אנחנו לא משתפים מידע אישי עם אף גורם אחר.',
         ],
       },
