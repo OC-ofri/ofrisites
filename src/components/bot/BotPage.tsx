@@ -3,6 +3,7 @@ import { whatsappUrl } from '@/lib/contact';
 import Benefits from './Benefits';
 import ChatDemo from './ChatDemo';
 import ChatIcon from './ChatIcon';
+import Clients from './Clients';
 import Clip from './Clip';
 import Lights from './Lights';
 import SiteFooter from './SiteFooter';
@@ -117,6 +118,7 @@ export default function BotPage({ lang }: { lang: BotLang }) {
 
       <div className={s.bottom}>
         <section className={s.bottomCta}>
+          <Clients title={t.clientsTitle} clients={t.clients} />
           <h2 className={s.bottomLine}>{t.bottomLine}</h2>
           <BotButton label={t.cta} href={chatHref} place="end" />
         </section>

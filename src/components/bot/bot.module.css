@@ -517,6 +517,47 @@
   text-align: center;
 }
 
+/* The businesses that work with OKAI, right before the last invitation. */
+.clients {
+  margin-bottom: 44px;
+}
+
+.clientsTitle {
+  margin: 0 0 10px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--bot-soft);
+}
+
+.clientsList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clientName,
+.clientTown {
+  display: block;
+}
+
+.clientName {
+  font-family: var(--bot-display-font);
+  font-weight: 800;
+  font-size: clamp(26px, 2.6vw, 34px);
+  line-height: 1.3;
+  word-spacing: 0.08em;
+}
+
+.clientTown {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--bot-soft);
+}
+
 .bottomLine {
   margin: 0;
   font-family: var(--bot-display-font);
